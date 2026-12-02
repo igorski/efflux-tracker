@@ -43,6 +43,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="resetSong()"
+                                data-event-song-reset-clicked
                             >{{ t( "new" ) }}</button>
                         </li>
                         <!-- note the use of data-attributes to expose these links for external -->
@@ -52,7 +53,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleLoad()"
-                                data-api-song-load
+                                data-page-song-load
                             >{{ t( "open" ) }}</button>
                         </li>
                         <li>
@@ -61,6 +62,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="dropboxLoaded = true"
+                                data-page-song-load-dropbox
                             >{{ t( "openFromDropbox" ) }}</button>
                             <component
                                 :is="cloudImportType"
@@ -73,6 +75,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleSave( true )"
+                                data-event-song-save-clicked
                             >{{ t( "save" ) }}</button>
                         </li>
                         <li>
@@ -80,7 +83,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleSave( false )"
-                                data-api-song-save
+                                data-event-song-save-as-clicked
                             >{{ t( "saveAs" ) }}</button>
                         </li>
                         <li>
@@ -88,6 +91,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleExport()"
+                                data-event-song-export-clicked
                             >{{ t( "exportProject" ) }}</button>
                         </li>
                         <li>
@@ -95,6 +99,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleJSONExport()"
+                                data-event-json-export-clicked
                             >{{ t( "exportJSON" ) }}</button>
                         </li>
                         <li>
@@ -102,6 +107,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleMidiExport()"
+                                data-event-midi-export-clicked
                             >{{ t( "exportMidi" ) }}</button>
                         </li>
                     </ul>
@@ -114,6 +120,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleTransposeClick()"
+                                data-event-transpose-clicked
                             >{{ t( "transposePitch" ) }}</button>
                         </li>
                         <li v-if="!jamMode">
@@ -121,6 +128,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleChordClick()"
+                                data-event-chord-insert-clicked
                             >{{ t( "insertChord" ) }}</button>
                         </li>
                         <li>
@@ -131,6 +139,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleOptimizeClick()"
+                                data-event-optimize-clicked
                             >{{ t( "optimizeResources" ) }}</button>
                         </li>
                     </ul>
@@ -143,6 +152,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleInstrumentEditorClick()"
+                                data-page-instrument-editor
                             >{{ t( "instrumentEditor" ) }}</button>
                         </li>
                         <li>
@@ -150,6 +160,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleInstrumentBrowserClick()"
+                                data-page-instrument-browser
                             >{{ t( "managePresets" ) }}</button>
                         </li>
                         <li>
@@ -157,6 +168,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleSampleEditorClick()"
+                                data-page-sample-editor
                             >{{ t( "sampleEditor" ) }}</button>
                         </li>
                         <li>
@@ -164,6 +176,7 @@
                                 type="button"
                                 class="menu-list__button"
                                 @click="handleMixerClick()"
+                                data-page-mixer
                             >{{ t( "mixer" ) }}</button>
                         </li>
                     </ul>
@@ -173,7 +186,7 @@
                         type="button"
                         class="menu-list__button"
                         @click="handleSettings()"
-                        data-api-settings
+                        data-page-settings
                     >{{ t( "settings" ) }}</button>
                 </li>
                 <li>
@@ -181,7 +194,7 @@
                         type="button"
                         class="menu-list__button"
                         @click="handleRecord()"
-                        data-api-record
+                        data-event-record-clicked
                     >{{ recordingButtonText }}</button>
                 </li>
                 <li>
@@ -189,7 +202,7 @@
                         type="button"
                         class="menu-list__button"
                         @click="handleHelp()"
-                        data-api-help
+                        data-event-help-clicked
                     >{{ t( "helpTutorials" ) }}</button>
                 </li>
                 <!-- fullscreen button -->
@@ -199,7 +212,7 @@
                         type="button"
                         class="menu-list__button"
                         :title="t( isFullscreen ? 'minimize' : 'maximize' )"
-                        data-api-fullscreen
+                        data-event-fullscreen-toggled
                     >
                         <img
                             v-if="isFullscreen"

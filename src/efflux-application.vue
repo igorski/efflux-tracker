@@ -312,11 +312,10 @@ export default {
             if ( this.useOrders && ( song.version > LEGACY_VERSION && song.version < 4 ) && song.order.length === song.patterns.length ) {
                 return this.openModal( ModalWindows.PATTERN_TO_ORDER_CONVERSION_WINDOW );
             }
-            this.publishMessage( PubSubMessages.SONG_LOADED );
-
             if ( !song.meta.title ) {
                 return;
             }
+            this.publishMessage( PubSubMessages.SONG_LOADED );
             this.showNotification({
                 title   : this.t( "songLoadedTitle" ),
                 message : this.t( "songLoaded", { name: song.meta.title })
