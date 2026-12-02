@@ -22,7 +22,7 @@ vi.mock( "@/utils/storage-util", () => ({
 
 describe( "Vuex settings module", () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "getters", () => {

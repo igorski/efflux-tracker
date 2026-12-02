@@ -41,7 +41,7 @@ describe( "Selection paste action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should call the selection paste action with the appropriate values", () => {

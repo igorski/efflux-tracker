@@ -43,7 +43,7 @@ describe( "Pattern paste action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should insert the copied pattern content into the currently active pattern", () => {

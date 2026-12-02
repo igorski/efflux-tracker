@@ -29,7 +29,7 @@ describe( "Tempo update action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "when applying a tempo update", () => {

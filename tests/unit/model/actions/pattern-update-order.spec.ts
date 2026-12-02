@@ -18,7 +18,7 @@ describe( "Update pattern order action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to update the songs order with the provided new order", () => {

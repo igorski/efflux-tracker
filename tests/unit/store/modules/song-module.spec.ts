@@ -46,7 +46,7 @@ describe( "Vuex song module", () => {
     };
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "getters", () => {

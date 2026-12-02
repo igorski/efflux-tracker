@@ -56,7 +56,7 @@ describe( "Event add action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should by default add a new event at the current pattern and channel indices, at the current step", () => {

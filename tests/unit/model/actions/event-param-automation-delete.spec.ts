@@ -41,7 +41,7 @@ describe( "event parameter automation delete action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to remove the existing automations for an event", () => {

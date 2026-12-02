@@ -28,7 +28,7 @@ describe( "Event actions", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it(" should be able to create a noteOff event for a specific instrument channel", () => {

@@ -42,7 +42,7 @@ describe( "event parameter glide action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should not do anything if there is only one event in the channel", () => {

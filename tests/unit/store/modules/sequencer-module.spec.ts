@@ -1,5 +1,5 @@
 import { type Store } from "vuex";
-import { describe, it, expect, afterEach, beforeEach, vi } from "vitest";
+import { describe, it, expect, afterAll, afterEach, beforeEach, vi } from "vitest";
 import EventFactory from "@/model/factories/event-factory";
 import PatternFactory from "@/model/factories/pattern-factory";
 import SongFactory from "@/model/factories/song-factory";
@@ -63,6 +63,10 @@ describe( "Vuex sequencer module", () => {
 
     afterEach(() => {
         vi.useRealTimers();
+        vi.resetAllMocks();
+    });
+
+    afterAll(() => {
         vi.restoreAllMocks();
     });
 

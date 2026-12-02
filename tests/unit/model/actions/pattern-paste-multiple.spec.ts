@@ -45,7 +45,7 @@ describe( "Pattern paste (multiple) action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should insert the new patterns after the currently active pattern index, when no pattern index was provided", () => {

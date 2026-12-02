@@ -55,7 +55,7 @@ describe( "Event resize action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to expand its length", () => {

@@ -19,7 +19,7 @@ vi.mock( "@/model/factories/sample-factory", () => ({
 
 describe( "Vuex sample module", () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     function createSampleCacheEntry( name: string ): SampleCacheEntry {

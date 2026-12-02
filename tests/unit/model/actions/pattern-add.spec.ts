@@ -21,7 +21,7 @@ describe( "Pattern add action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "when use of pattern order is disabled", () => {

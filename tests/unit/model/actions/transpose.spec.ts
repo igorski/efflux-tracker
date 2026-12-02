@@ -30,7 +30,7 @@ describe( "Transpose action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to transpose events in all pattern and channel ranges", () => {

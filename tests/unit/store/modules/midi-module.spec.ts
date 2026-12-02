@@ -17,7 +17,7 @@ vi.mock( "@/utils/storage-util", () => ({
 
 describe( "Vuex MIDI module", () => {
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "getters", () => {

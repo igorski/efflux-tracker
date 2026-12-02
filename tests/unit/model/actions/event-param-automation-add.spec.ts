@@ -42,7 +42,7 @@ describe( "event parameter automation add action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to add automation to an event that did not have any existing automation", () => {

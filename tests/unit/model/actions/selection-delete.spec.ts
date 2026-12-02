@@ -41,7 +41,7 @@ describe( "Selection delete action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should call the selection delete action with the appropriate values", () => {

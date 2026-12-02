@@ -34,7 +34,7 @@ describe( "Pattern clear action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to clear the contents of the currently active pattern by replacing it with a new empty pattern of the same size", () => {

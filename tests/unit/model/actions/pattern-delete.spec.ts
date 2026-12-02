@@ -35,7 +35,7 @@ describe( "Pattern delete action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     describe( "when no pattern index has been provided", () => {

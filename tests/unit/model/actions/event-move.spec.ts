@@ -55,7 +55,7 @@ describe( "Event move action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to move an event forwards", () => {

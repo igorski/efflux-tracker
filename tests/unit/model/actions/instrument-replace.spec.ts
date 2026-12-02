@@ -31,7 +31,7 @@ describe( "Instrument replace action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should be able to replace the instrument at the currently selected index with the provided instrument", () => {

@@ -41,7 +41,7 @@ describe( "Selection cut action", () => {
     });
 
     afterEach(() => {
-        vi.restoreAllMocks();
+        vi.resetAllMocks();
     });
 
     it( "should call the selection cut action with the appropriate values", () => {
