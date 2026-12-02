@@ -3,9 +3,8 @@ import { viteStaticCopy } from "vite-plugin-static-copy";
 import vue from "@vitejs/plugin-vue";
 import path from "path";
 
-const dirSrc    = `./src`;
-const dirPublic = normalizePath( path.resolve( import.meta.dirname, "public" ));
-const dirAssets = normalizePath( path.resolve( import.meta.dirname, "src/assets" ));
+const dirSrc    = "./src";
+const dirAssets = normalizePath( path.resolve( import.meta.dirname, `${dirSrc}/assets` ));
 
 // https://vitejs.dev/config/
 export default defineConfig({
@@ -17,6 +16,7 @@ export default defineConfig({
                 {
                     src: `${dirAssets}`,
                     dest: "assets",
+                    rename: { stripBase: 2 }, // strips src/assets
                 },
             ]
         }),
