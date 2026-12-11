@@ -219,7 +219,7 @@ $headerFooterHeight: 104px;
     overflow-y: auto;
 
     li {
-        @include typography.titleFont();
+        @include typography.bodyText();
         @include mixins.boxSize();
         display: flex;
         align-items: center;
@@ -243,7 +243,7 @@ $headerFooterHeight: 104px;
         }
 
         .action-button {
-            width: #{variables.$spacing-large + variables.$spacing-xsmall};
+            width: variables.$spacing-large;
             @include mixins.ghostButton();
 
             &:hover {

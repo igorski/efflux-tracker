@@ -259,10 +259,10 @@
         width: 100%;
 
         h2 {
+            @include typography.toolFont();
             display: block;
             margin: variables.$spacing-xsmall 0 0;
             padding: 0;
-            @include typography.toolFont();
             font-size: 120%;
         }
 

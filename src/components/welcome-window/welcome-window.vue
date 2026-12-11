@@ -159,6 +159,7 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/forms";
+@use "@/styles/typography";
 
 $width: 550px;
 $height: 474px;
@@ -198,6 +199,7 @@ $height: 474px;
 }
 
 .pane {
+    @include typography.bodyText();
     display: inline-block;
     vertical-align: top;
 

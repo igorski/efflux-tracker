@@ -415,10 +415,6 @@ export default {
     @include mixins.mobile() {
         padding: 0 variables.$spacing-small variables.$spacing-small;
     }
-
-    @include mixins.large() {
-        height: fit-content;
-    }
 }
 
 .preset-title {

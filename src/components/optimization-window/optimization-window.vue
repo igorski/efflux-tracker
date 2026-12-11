@@ -32,7 +32,7 @@
         </div>
         <hr class="divider" />
         <div class="content">
-            <p>{{ t( "optimizeExpl" ) }}</p>
+            <p class="optimization-window__explanation">{{ t( "optimizeExpl" ) }}</p>
             <fieldset>
                 <div class="toggle-control">
                     <label>{{ t( "compress" ) }}</label>
@@ -220,12 +220,16 @@ export default {
 @use "@/styles/typography";
 
 $width: 450px;
-$height: 355px;
+$height: 330px;
 
 .optimization-window {
     @include mixins.editorComponent();
     @include mixins.overlay();
     padding: variables.$spacing-small variables.$spacing-large;
+
+    &__explanation {
+        @include typography.bodyText();
+    }
 
     .divider {
         width: calc(100% + #{variables.$spacing-large * 2});
@@ -252,10 +256,8 @@ $height: 355px;
     }
 
     .toggle-control {
-        @include typography.toolFont();
-
         label {
-            margin: 0 variables.$spacing-small 0 variables.$spacing-xxsmall;
+            margin: 0 variables.$spacing-medium 0 0;
         }
     }
 }

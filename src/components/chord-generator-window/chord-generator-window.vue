@@ -31,8 +31,8 @@
             >x</button>
         </div>
         <hr class="divider" />
-        <p>{{ t( "expl" ) }}</p>
-        <p class="cursive">{{ t( "shortcutsExpl" ) }}</p>
+        <p class="chord-generator-window__explanation">{{ t( "expl" ) }}</p>
+        <p class="chord-generator-window__explanation cursive">{{ t( "shortcutsExpl" ) }}</p>
         <div class="chord-select">
             <select-box
                 v-model="note"
@@ -217,6 +217,7 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/forms";
+@use "@/styles/typography";
 
 $width: 450px;
 $height: 300px;
@@ -252,6 +253,10 @@ $height: 300px;
         top: 0;
         left: 0;
         margin: 0;
+    }
+
+    &__explanation {
+        @include typography.bodyText();
     }
 
     .cursive {

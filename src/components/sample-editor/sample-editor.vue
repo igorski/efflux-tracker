@@ -214,7 +214,7 @@
             v-else-if="availableSamples.length === 0"
             class="no-samples"
         >
-            <p>{{ t( "noSamplesDescr" ) }}</p>
+            <p class="description">{{ t( "noSamplesDescr" ) }}</p>
         </div>
         <hr class="divider section-divider" />
         <div class="footer">
@@ -807,10 +807,14 @@ export default {
         }
     }
 
+    .description {
+        @include typography.bodyText();
+    }
+
     .section-divider {
         margin-top: variables.$spacing-small;
     }
-
+    
     .footer {
         @include mixins.minWidth( variables.$sample-waveform-width ) {
             display: flex;

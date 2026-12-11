@@ -38,6 +38,7 @@
         <ul class="song-list">
             <li
                 v-for="( song, index ) in mappedSongs"
+                class="song-list__entry"
                 :key="`song_${index}`"
                 @click="openSongClick( song.id )"
             >
@@ -244,6 +245,7 @@ $headerFooterHeightNoExpl: 102px;
     }
 
     &__explanation-text {
+        @include typography.bodyText();
         padding: variables.$spacing-medium 0 0;
         @include mixins.boxSize();
         width: 90%;
@@ -287,7 +289,7 @@ $headerFooterHeightNoExpl: 102px;
     overflow-y: auto;
 
     li {
-        @include typography.titleFont();
+        @include typography.bodyText();
         @include mixins.boxSize();
         display: flex;
         align-items: center;
@@ -320,7 +322,7 @@ $headerFooterHeightNoExpl: 102px;
         }
 */
         .action-button {
-            width: #{variables.$spacing-large + variables.$spacing-xsmall};
+            width: variables.$spacing-large;
             @include mixins.ghostButton();
 
             &:hover {
