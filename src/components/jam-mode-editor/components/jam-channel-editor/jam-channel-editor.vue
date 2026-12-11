@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2023 - https://www.igorski.nl
+ * Igor Zinken 2023-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -52,16 +52,21 @@
                 <button
                     :title="t( jamProps.locked ? 'unlockPattern' : 'lockPattern')"
                     type="button"
-                    class="jam-channel-editor__header-icon-button"
+                    class="jam-channel-editor__header-icon-button lock-button"
+                    :class="{
+                        'lock-button--locked': jamProps.locked
+                    }"
                     @click.stop="togglePatternLock()"
-                ><img v-if="jamProps.locked" src="@/assets/icons/icon-locked.svg" :alt="t('unlockPattern')" />
-                <img v-else src="@/assets/icons/icon-unlocked.svg" :alt="t('lockPattern')" /></button>
+                >
+                    <img v-if="jamProps.locked" src="@/assets/icons/icon-locked.svg" :alt="t('unlockPattern')" />
+                    <img v-else src="@/assets/icons/icon-unlocked.svg" :alt="t('lockPattern')" />
+                </button>
                 <button
                     :title="t('editInstrument')"
                     type="button"
-                    class="jam-channel-editor__header-button"
+                    class="jam-channel-editor__header-button settings-icon"
                     @click.stop="openInstrumentEditor()"
-                ><img src="@/assets/icons/icon-pencil.svg" :alt="t('editInstrument')" /></button>
+                ><img src="@/assets/icons/icon-settings.svg" /></button>
             </div>
         </div>
         <!-- as we don't render silent waveforms, we can hard code the oscillator-index -->
@@ -74,16 +79,18 @@
             :render-waveform-on-silence="false"
             :width="275"
             :height="107"
+            :stroke-size="3"
             class="waveform-display"
         />
         <piano-roll-lite
             class="piano-roll-display"
             :channel="channel"
             :pattern-index="activePatternIndex"
+            :is-selected="isSelected"
         />
         <div class="jam-channel-editor__patterns">
             <div
-                v-for="(pattern, index) in channel.patterns"
+                v-for="(_pattern, index) in channel.patterns"
                 :key="`p_${index}`"
                 role="button"
                 class="jam-channel-editor__patterns-button"
@@ -199,30 +206,46 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/animation";
 @use "@/styles/forms";
+@use "@/styles/transporter";
 @use "@/styles/typography";
 
 $button-width: 32px;
 $button-height: 26px;
 
+@mixin controlButton() {
+    width: 24px;
+    height: 24px;
+    border: 1px solid colors.$color-editor-background;
+    border-radius: 0;
+    margin: 0 variables.$spacing-xxsmall 0 0;
+}
+
 .jam-channel-editor {
     position: relative;
     display: inline-block;
-    border: 2px solid colors.$color-form-background; // color matches editor background
+    border: variables.$spacing-xxsmall solid colors.$color-form-background; // color matches editor background
+    border-bottom-width: variables.$spacing-xsmall;
     padding: 0 variables.$spacing-medium variables.$spacing-small;
     box-sizing: border-box;
-    background-color: #53565c;
+    background-color: colors.$color-jam-channel-background;
 
     @include mixins.large() {
         width: variables.$jam-channel-editor-width;
+        border-top: none;
     }
 
     @include mixins.mobile() {
         width: 100%;
+        border-left: none;
     }
 
     &--selected {
         background-color: #b6b6b6;
         color: colors.$color-form-background;
+
+        button {
+            border-color: colors.$color-border;
+        }
     }
 
     &__header {
@@ -248,25 +271,19 @@ $button-height: 26px;
         }
 
         &-ghost-button {
+            @include controlButton();
             padding: 0;
-            margin: 0;
-            width: 24px;
-            height: 24px;
             background: transparent;
-            border-radius: 50%;
 
             &--highlight {
                 background-color: colors.$color-4;
+                border: 0;
             }
         }
 
         &-button {
             padding: variables.$spacing-xsmall variables.$spacing-small;
-            background-color: colors.$color-1;
-            margin-right: 0;
             border-radius: 50%;
-            width: 30px;
-            height: 30px;
             display: flex;
             align-items: center;
         }
@@ -276,6 +293,7 @@ $button-height: 26px;
     &__patterns {
         display: flex;
         flex-direction: row;
+        justify-content: space-between;
 
         &-button {
             cursor: pointer;
@@ -283,10 +301,9 @@ $button-height: 26px;
             width: $button-width;
             box-sizing: border-box;
             text-align: center;
-            margin: 0 variables.$spacing-xxsmall 0 0;
             padding: variables.$spacing-xxsmall 0;
             border: 1px solid colors.$color-border;
-            border-radius: 3px;
+            // border-radius: 3px;
             @include typography.toolFont();
 
             &:hover {
@@ -314,11 +331,28 @@ $button-height: 26px;
     }
 }
 
+.lock-button {
+    @include controlButton();
+    padding: variables.$spacing-xxsmall variables.$spacing-xxsmall;
+
+    &--locked {
+        border: none;
+    }
+}
+
+.settings-icon {
+    @include transporter.transportIconButton();
+    @include controlButton();
+    background: none;
+    padding: variables.$spacing-xsmall;
+    margin: 0;
+}
+
 .waveform-display {
-    margin-bottom: -( variables.$spacing-small );
+    margin: -#{variables.$spacing-xsmall} 0 -#{variables.$spacing-small};
 }
 
 .piano-roll-display {
-    margin-bottom: variables.$spacing-medium;
+    margin-bottom: #{variables.$spacing-medium - variables.$spacing-xsmall};
 }
 </style>

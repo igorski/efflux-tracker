@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2023 - https://www.igorski.nl
+ * Igor Zinken 2023-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -21,7 +21,12 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 <template>
-    <div class="piano-roll-lite">
+    <div
+        class="piano-roll-lite"
+        :class="{
+            'piano-roll-lite--selected': isSelected,
+        }"
+    >
         <div
             v-for="(event, index) in eventList"
             :key="`event_${index}`"
@@ -53,6 +58,8 @@
 import { type ComposerTranslation, useI18n } from "vue-i18n";
 import { mapState, mapGetters, mapMutations } from "vuex";
 import ModalWindows from "@/definitions/modal-windows";
+import { nonExistentOrAutomationOnly } from "@/model/actions/event-actions";
+import { ACTION_NOTE_ON } from "@/model/types/audio-event";
 import { type Pattern } from "@/model/types/pattern";
 import Pitch from "@/services/audio/pitch";
 import { getMeasureDurationInSeconds } from "@/utils/audio-math";
@@ -75,6 +82,10 @@ export default {
         patternIndex: {
             type: Number,
             required: true,
+        },
+        isSelected: {
+            type: Boolean,
+            default: false,
         },
     },
     data: () => ({
@@ -118,6 +129,7 @@ export default {
                 return [];
             }
 
+            const patternLength = this.pattern.length;
             return this.pattern.map(( event, index ) => {
                 let nextIndex = this.pattern.findIndex(( event, compareIndex ) => {
                     return compareIndex > index && !!event;
@@ -125,11 +137,22 @@ export default {
                 if ( nextIndex === -1 ) {
                     nextIndex = this.pattern.length - 1;
                 }
+                let length = 1;
+                // @todo this can be reused, like piano-roll#rowEvents !
+                if ( event?.action === ACTION_NOTE_ON ) {
+                    for ( let j = index + 1; j < patternLength; ++j ) {
+                        if ( !nonExistentOrAutomationOnly( this.pattern[ j ] )) {
+                            break;
+                        }
+                        ++length;
+                    }
+                }
                 return {
                     note: event?.note,
                     octave: event?.octave,
                     style: {
-                        width: `${this.entryWidth}%`, // `${!!event ? (( nextIndex  - index ) * this.entryWidth ) : this.entryWidth}%`,
+                        width: `${this.entryWidth * length}%`,
+                        left: `${this.entryWidth * index}%`,
                         marginTop: !!event ? ( sorted.findIndex( entry => {
                             return entry.note === event.note && entry.octave === event.octave;
                         }) * 8 ) + "px" : undefined,
@@ -198,6 +221,7 @@ export default {
     &__note {
         height: 8px;
         background-color: colors.$color-2;
+        position: absolute;
 
         &--empty {
             background: none !important;
@@ -230,8 +254,15 @@ export default {
         position: absolute;
         right: 0;
         bottom: variables.$spacing-small;
-        padding: variables.$spacing-xsmall variables.$spacing-small;
-        background-color: #b6b6b6;
+        padding: variables.$spacing-xsmall #{variables.$spacing-small - variables.$spacing-xxsmall};
+        background-color: colors.$color-jam-channel-background;
+        border-radius: 0;
+    }
+
+    &--selected {
+        .piano-roll-lite__edit-button {
+            background-color: #b6b6b6;
+        }
     }
 }
 </style>

@@ -533,11 +533,11 @@ export default {
 $large-height: 800px;
 
 .select {
-    width: 100px;
+    width: 90px;
     margin: variables.$spacing-medium 0;
 
     &.first {
-        width: 95px;
+        // width: 80px;
         margin-right: variables.$spacing-small;
     }
 }
@@ -557,6 +557,7 @@ $large-height: 800px;
 
     .instrument-parameters {
         @include mixins.boxSize();
+        position: relative;
         width: 100%;
         border-bottom-right-radius: variables.$spacing-medium;
         padding: variables.$spacing-small 0 variables.$spacing-small variables.$spacing-medium;
@@ -566,7 +567,7 @@ $large-height: 800px;
     .enable-selector {
         position: absolute;
         margin-top: -( variables.$spacing-large );
-        margin-left: 152px;
+        right: 10px;
     }
 
     .tabbed-content {
@@ -597,11 +598,6 @@ $large-height: 800px;
             margin-top: variables.$spacing-small;
         }
     }
-
-    .delay-tempo-sync {
-        display: flex;
-        align-items: center;
-    }
 }
 
 #filterEditor {
@@ -629,12 +625,12 @@ $large-height: 800px;
             .tabbed-content {
                 border: 0;
                 display: flex;
-
+                gap: variables.$spacing-medium;
                 padding: variables.$spacing-medium 0 0 0;
             }
 
             .instrument-parameters {
-                max-width: 250px;
+                max-width: 220px;
             }
         }
     }

@@ -40,7 +40,7 @@ class WaveformRenderer extends Sprite
     private updateRequested: boolean;
     private enabled: boolean;
     private color: string;
-    public  strokeProps: StrokeProps = { color: "red", size: 5 };
+    public  strokeProps: StrokeProps = { color: "red", size: 1 };
     private points: Point[];
 
     constructor( width: number, height: number, updateHandler: IUpdateHandler, enabled: boolean, color: string ) {

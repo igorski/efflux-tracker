@@ -212,6 +212,15 @@
     }
 }
 
+@mixin iconButton() {
+    filter: invert(80%) sepia(7%) saturate(146%) hue-rotate(175deg) brightness(93%) contrast(92%);
+
+    &.active,
+    &:hover {
+        filter: brightness(0) invert(1) !important;
+    }
+}
+
 @mixin editorComponent {
     padding: variables.$spacing-small;
     background-color: colors.$color-editor-background;
