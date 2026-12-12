@@ -484,7 +484,7 @@ h1 {
 
         &:hover,
         &:hover a {
-            color: colors.$color-1;
+            color: colors.$swatch-1;
             border-bottom: none;
             text-decoration: none;
         }
@@ -539,7 +539,7 @@ h1 {
     .menu-list li {
         &:hover, &:focus {
             a {
-                color: colors.$color-1;
+                color: colors.$swatch-1;
             }
             ul {
                 display: block;
@@ -647,7 +647,7 @@ h1 {
                     color: #FFF;
                     font-weight: bold;
                     font-style: italic;
-                    background-color: colors.$color-1;
+                    background-color: colors.$swatch-1;
                 }
 
                 &.fullscreen-button {

@@ -345,7 +345,7 @@ export default {
 @use "@/styles/typography";
 
 .transport-section {
-    background-color: colors.$color-editor-background;
+    background-color: colors.$editor-background;
 }
 
 .transport-controls {

@@ -461,7 +461,7 @@ $actionsHeight: 50px;
 
 .breadcrumbs {
     padding: variables.$spacing-small 0 variables.$spacing-small variables.$spacing-small;
-    background-color: colors.$color-background;
+    background-color: colors.$background;
 
     &__button {
         display: inline;
@@ -478,7 +478,7 @@ $actionsHeight: 50px;
         }
 
         &:hover {
-            color: colors.$color-1;
+            color: colors.$swatch-1;
         }
 
         &--active {
@@ -530,7 +530,7 @@ $actionsHeight: 50px;
         cursor: pointer;
         top: variables.$spacing-xsmall;
         right: -( variables.$spacing-xsmall );
-        background-color: colors.$color-1;
+        background-color: colors.$swatch-1;
         color: #000;
         width: variables.$spacing-large;
         height: variables.$spacing-large;
@@ -540,13 +540,13 @@ $actionsHeight: 50px;
         line-height: 0;
 
         &:hover {
-            background-color: colors.$color-2;
+            background-color: colors.$swatch-2;
         }
     }
 
     &:hover {
         .entry__icon {
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
             color: #000;
         }
 
@@ -566,7 +566,7 @@ $actionsHeight: 50px;
     text-align: center;
     display: flex;
     box-sizing: border-box;
-    background-color: colors.$color-editor-background;
+    background-color: colors.$editor-background;
     padding: variables.$spacing-xxsmall variables.$spacing-medium;
 
     button {

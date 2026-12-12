@@ -76,7 +76,7 @@ $loaderSize: 225px;
     height: $loaderSize;
     margin-left: math.div( -$loaderSize, 2 );
     margin-top: math.div( -$loaderSize, 2 );
-    border-bottom: variables.$spacing-medium solid colors.$color-editor-background;
+    border-bottom: variables.$spacing-medium solid colors.$editor-background;
     transform: scale(0.33);
     z-index: variables.$z-loader;
 

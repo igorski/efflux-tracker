@@ -522,7 +522,7 @@ $height: 570px;
             float: left;
             cursor: pointer;
             position: relative;
-            background-color: colors.$color-2;
+            background-color: colors.$swatch-2;
             vertical-align: top;
             color: #000;
             font-weight: bold;
@@ -533,7 +533,7 @@ $height: 570px;
             font-size: 80%;
 
             &.selected, &:hover {
-                background-color: colors.$color-1;
+                background-color: colors.$swatch-1;
             }
 
             &:after {
@@ -553,7 +553,7 @@ $height: 570px;
     }
 
     #moduleInputValue {
-        color: colors.$color-1;
+        color: colors.$swatch-1;
         font-weight: bold;
         font-style: italic;
         display: inline;

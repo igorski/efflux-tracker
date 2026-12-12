@@ -1,24 +1,24 @@
 /* application specific colour scheme */
 
-$color-1: #FFE23D;
-$color-2: #FF5900;
-$color-3: #3BBBFF;
-$color-4: #BBFF3D;
-$color-5: #FF813D;
-$color-background: #53565c;
-$color-editor-background: #393B40;
-$color-form-background: #101015;
-$color-border: #666;
+$swatch-1: #FFE23D;
+$swatch-2: #FF5900;
+$swatch-3: #3BBBFF;
+$swatch-4: #BBFF3D;
+$swatch-5: #FF813D;
+$background: #53565c;
+$editor-background: #393B40;
+$form-background: #101015;
+$border: #666;
 
-$color-pattern-even: $color-form-background;
-$color-pattern-odd : #212123;
-$color-jam-channel-background: #53565c;
+$pattern-even: $form-background;
+$pattern-odd : #212123;
+$jam-channel-background: #53565c;
 
-$color-instrument-1: #b25050;
-$color-instrument-2: #b28050;
-$color-instrument-3: #a9b250;
-$color-instrument-4: #60b250;
-$color-instrument-5: #50b292;
-$color-instrument-6: #5071b2;
-$color-instrument-7: #8850b2;
-$color-instrument-8: $color-5;
+$instrument-1: #b25050;
+$instrument-2: #b28050;
+$instrument-3: #a9b250;
+$instrument-4: #60b250;
+$instrument-5: #50b292;
+$instrument-6: #5071b2;
+$instrument-7: #8850b2;
+$instrument-8: $swatch-5;

@@ -336,12 +336,12 @@ $width: 80px;
     font-size: 85%;
     text-align: center;
     height: 1.5em;
-    background-color: colors.$color-2;
+    background-color: colors.$swatch-2;
     padding: 5px;
     color: #000;
 
     &:hover {
-        background-color: colors.$color-1;
+        background-color: colors.$swatch-1;
     }
 }
 
@@ -397,7 +397,7 @@ $width: 80px;
     margin: 0 0 0 variables.$spacing-small;
 
     &.active {
-        background-color: colors.$color-2;
+        background-color: colors.$swatch-2;
     }
 }
 

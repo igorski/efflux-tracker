@@ -11,7 +11,7 @@
     li {
         display: inline-block;
         border: 1px solid #666;
-        border-bottom: 1px solid colors.$color-editor-background;
+        border-bottom: 1px solid colors.$editor-background;
         margin-bottom: -1px; /* makes it essentially appear "bottom-less" due to border-bottom colour over background */
         padding: variables.$spacing-small variables.$spacing-medium;
         cursor: pointer;
@@ -21,7 +21,7 @@
         @include typography.toolFont();
 
         &.active {
-            background-color: colors.$color-editor-background;
+            background-color: colors.$editor-background;
             color: #FFF;
             position: relative;
         }

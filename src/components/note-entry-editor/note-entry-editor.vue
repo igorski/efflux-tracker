@@ -343,10 +343,10 @@ $largeWidth: 700px;
     bottom: 0;
     left: 50%;
     transform: translateX( -50% );
-    background-color: colors.$color-editor-background;
+    background-color: colors.$editor-background;
     height: variables.$note-entry-editor-height;
     padding: variables.$spacing-small variables.$spacing-large 0;
-    border-top: 2px solid colors.$color-background;
+    border-top: 2px solid colors.$background;
 
     @include mixins.large() {
         display: flex;
@@ -437,7 +437,7 @@ $largeWidth: 700px;
         }
 
         &.active {
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
             color: #000;
         }
 
@@ -487,7 +487,7 @@ $largeWidth: 700px;
         cursor: pointer;
 
         &.selected {
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
             color: #000;
         }
 

@@ -877,16 +877,16 @@ export default {
 
     .transport-controls__button {
         cursor: pointer;
-        background-color: colors.$color-background;
+        background-color: colors.$background;
         border: 0;
         padding: 0;
 
         &:hover {
-            background-color: colors.$color-3;
+            background-color: colors.$swatch-3;
         }
 
         &.active {
-            background-color: colors.$color-2;
+            background-color: colors.$swatch-2;
         }
 
         i:before {
@@ -951,9 +951,9 @@ export default {
         position: absolute;
         top: 0;
         height: 100%;
-        background-color: colors.$color-2;
+        background-color: colors.$swatch-2;
         mix-blend-mode: difference;
-        border-color: colors.$color-1;
+        border-color: colors.$swatch-1;
         border-width: 2px;
     }
 
@@ -967,7 +967,7 @@ export default {
         color: #b6b6b6;
 
         &:hover {
-            background-color: colors.$color-2;
+            background-color: colors.$swatch-2;
             outline-color: #000;
             color: #000;
         }

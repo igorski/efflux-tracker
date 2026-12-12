@@ -120,7 +120,7 @@ export default {
         padding: variables.$spacing-small (variables.$spacing-small + variables.$spacing-medium);
         margin-bottom: variables.$spacing-small;
         right: -500px;
-        background-color: colors.$color-editor-background;
+        background-color: colors.$editor-background;
         border: 3px solid #28292d;
         color: #FFF;
         transition: 1.0s ease-in-out;

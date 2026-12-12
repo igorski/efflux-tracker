@@ -498,7 +498,7 @@ $ideal-width-piano-roll: 840px;
             }
             @include mixins.large() {
                 padding-right: variables.$spacing-small + variables.$spacing-xsmall;
-                border-right: 1px dashed colors.$color-border;
+                border-right: 1px dashed colors.$border;
             }
         }
 
@@ -510,7 +510,7 @@ $ideal-width-piano-roll: 840px;
 
                 &.pattern--queued {
                     @include animation.animationBlink( .5s );
-                    background-color: colors.$color-4;
+                    background-color: colors.$swatch-4;
                     color: #000;
                 }
             }
@@ -538,8 +538,8 @@ $ideal-width-piano-roll: 840px;
 
         &-row {
             &--sharp {
-                background-color: colors.$color-pattern-odd;
-                border-color: colors.$color-pattern-odd;
+                background-color: colors.$pattern-odd;
+                border-color: colors.$pattern-odd;
             }
         }
 
@@ -547,7 +547,7 @@ $ideal-width-piano-roll: 840px;
             @include mixins.button();
             @include typography.toolFont();
             @include mixins.noSelect();
-            background-color: colors.$color-4;
+            background-color: colors.$swatch-4;
             border-radius: 50%;
             width: 54px;
             height: 54px;
@@ -556,7 +556,7 @@ $ideal-width-piano-roll: 840px;
             bottom: variables.$spacing-large * 2;
 
             &:focus {
-                background-color: colors.$color-4;
+                background-color: colors.$swatch-4;
                 outline: none;
             }
         }

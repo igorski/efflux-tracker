@@ -17,7 +17,7 @@ label {
 }
 
 input {
-    background-color: colors.$color-form-background;
+    background-color: colors.$form-background;
     color: #bfbfbf;
     border: none;
     font-size: 100%;
@@ -45,7 +45,7 @@ button {
 
 fieldset {
     legend {
-        color: colors.$color-1;
+        color: colors.$swatch-1;
         @include typography.toolFont();
     }
     border: 1px solid grey;
@@ -58,7 +58,7 @@ fieldset {
 /* specific for range elements, taken from Daniel Sterns post on css-tricks */
 
 $track-color: #333;
-$thumb-color: colors.$color-1;
+$thumb-color: colors.$swatch-1;
 $thumb-color-disabled: #666;
 
 $thumb-radius: 50%;
@@ -70,7 +70,7 @@ $thumb-shadow-size: 1px;
 $thumb-shadow-blur: 2px;
 $thumb-shadow-color: #111;
 $thumb-border-width: 2px;
-$thumb-border-color: color.scale(colors.$color-1, $lightness: -5%);
+$thumb-border-color: color.scale(colors.$swatch-1, $lightness: -5%);
 
 $track-width: 100%;
 $track-height: variables.$spacing-medium;

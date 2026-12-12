@@ -110,7 +110,7 @@ export default {
     @include mixins.editorComponent();
     @include mixins.overlay();
     @include mixins.noSelect();
-    background-image: linear-gradient(to bottom, colors.$color-editor-background 35%, colors.$color-form-background 90%);
+    background-image: linear-gradient(to bottom, colors.$editor-background 35%, colors.$form-background 90%);
   
     .header {
         display: flex;
@@ -149,7 +149,7 @@ export default {
         border-bottom: 6px solid #666;
         padding: variables.$spacing-large variables.$spacing-medium variables.$spacing-xxsmall;
         box-sizing: border-box;
-        background-color: colors.$color-editor-background;
+        background-color: colors.$editor-background;
     
         @include mixins.large() {
             box-shadow: 0 2px variables.$spacing-large rgba(0,0,0,.25);
@@ -163,19 +163,19 @@ export default {
 
         &__title {
             @include typography.toolFont();
-            color: colors.$color-1;
+            color: colors.$swatch-1;
             font-size: 150%;
         }
 
         &__descr {
             line-height: 1.75;
-            background-color: colors.$color-form-background;
+            background-color: colors.$form-background;
             padding: variables.$spacing-medium;
             border-radius: variables.$spacing-medium
         }
 
         &:hover {
-            border-color: colors.$color-3;
+            border-color: colors.$swatch-3;
         }
     }
 }

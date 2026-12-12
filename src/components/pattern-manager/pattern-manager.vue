@@ -286,7 +286,7 @@ $headerFooterHeight: 104px;
         align-items: center;
         width: 100%;
         padding: variables.$spacing-small variables.$spacing-large;
-        background-color: colors.$color-pattern-even;
+        background-color: colors.$pattern-even;
 
         &-title {
             width: 40px;
@@ -327,12 +327,12 @@ $headerFooterHeight: 104px;
         }
 
         &:nth-child(even) {
-            background-color: colors.$color-pattern-odd;
+            background-color: colors.$pattern-odd;
             /*color: #FFF;*/
         }
 
         &:hover {
-            background-color: colors.$color-3;
+            background-color: colors.$swatch-3;
             color: #000;
 
             .pattern-list__entry-action-button {
@@ -341,7 +341,7 @@ $headerFooterHeight: 104px;
         }
 
         &--active {
-            background-color: colors.$color-5 !important;
+            background-color: colors.$swatch-5 !important;
             color: #fff;
 
             .pattern-list__entry-action-button {

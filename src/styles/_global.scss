@@ -11,7 +11,7 @@
 html, body {
     height: 100%;
     min-width: 100%;
-    background-color: colors.$color-background;
+    background-color: colors.$background;
     /* everything should fit on a single screen (unless mobile view) */
     overflow: hidden;
     /* disable navigation back/forward swipe on Chrome */
@@ -67,11 +67,11 @@ p {
 }
 
 a, a:visited {
-    color: colors.$color-1;
+    color: colors.$swatch-1;
     text-decoration: underline;
 
     &:hover {
-        color: colors.$color-1;
+        color: colors.$swatch-1;
         text-decoration: none;
     }
 }
@@ -95,7 +95,7 @@ a, a:visited {
     }
     &.toggled {
         .v-switch-core {
-            background-color: colors.$color-1 !important;
+            background-color: colors.$swatch-1 !important;
         }
         .v-switch-button {
             background-color: #000 !important;

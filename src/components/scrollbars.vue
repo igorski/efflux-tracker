@@ -292,12 +292,12 @@ $size: variables.$spacing-medium;
 
 .scroll {
     position: absolute;
-    background-color: colors.$color-pattern-odd;
+    background-color: colors.$pattern-odd;
     cursor: pointer;
 
     &__handle {
         position: absolute;
-        background-color: colors.$color-1;
+        background-color: colors.$swatch-1;
         border-radius: variables.$spacing-small;
         @include mixins.noEvents(); /* the background captures the events */
     }

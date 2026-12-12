@@ -119,13 +119,13 @@ export default {
     left: -( variables.$spacing-xsmall );
     width: calc(100% - #{variables.$spacing-small});
     height: calc(100% - #{variables.$spacing-small});
-    background-color: rgba(colors.$color-5, 0.5);
+    background-color: rgba(colors.$swatch-5, 0.5);
     border: variables.$spacing-xsmall solid transparent;
     border-radius: variables.$spacing-small;
 
     &:hover {
         background-color: transparent;
-        border-color: colors.$color-5;
+        border-color: colors.$swatch-5;
     }
 }
 

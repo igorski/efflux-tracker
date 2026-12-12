@@ -202,11 +202,11 @@ export default {
         }
 
         &.active {
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
         }
 
         &:hover {
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
         }
 
         &.disabled {

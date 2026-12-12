@@ -139,7 +139,7 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
-    background-color: colors.$color-1;
+    background-color: colors.$swatch-1;
     color: #000;
     font-size: 95%;
     border: 2px solid #333;
@@ -181,7 +181,7 @@
 
 @mixin toolButton( $small: false ) {
     @include button();
-    background-color: transparent;//colors.$color-5;
+    background-color: transparent;//colors.$swatch-5;
     outline: 2px solid #666;
     color: #b6b6b6;
 
@@ -223,7 +223,7 @@
 
 @mixin editorComponent {
     padding: variables.$spacing-small;
-    background-color: colors.$color-editor-background;
+    background-color: colors.$editor-background;
     border: 3px solid #28292d;
     border-radius: variables.$spacing-small;
     margin-bottom: variables.$spacing-small;
@@ -284,7 +284,7 @@
             position: absolute;
             top: variables.$action-button-top;
             right: variables.$spacing-large - variables.$spacing-small;
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
         }
     }
 }

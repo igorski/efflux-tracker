@@ -127,12 +127,12 @@ export default {
 
     &--has-instruction {
         .automation-lane__entry-handle {
-            background-color: colors.$color-3;
+            background-color: colors.$swatch-3;
         }
 
         &:hover {
             .automation-lane__entry-handle {
-                background-color: colors.$color-4;
+                background-color: colors.$swatch-4;
             }
         }
     }
@@ -140,12 +140,12 @@ export default {
     .automation-lane__entry-wrapper {
         position: relative;
         height: 80%;
-        background-color: colors.$color-pattern-odd;
+        background-color: colors.$pattern-odd;
     }
 
     &:nth-child(even) {
         .automation-lane__entry-wrapper {
-            background-color: colors.$color-pattern-even;
+            background-color: colors.$pattern-even;
         }
     }
 
@@ -161,7 +161,7 @@ export default {
         position: absolute;
         bottom: 0;
         width: 100%;
-        border-top: 3px solid colors.$color-4;
+        border-top: 3px solid colors.$swatch-4;
         box-sizing: border-box;
     }
 
