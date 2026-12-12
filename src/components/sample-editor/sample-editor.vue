@@ -126,13 +126,14 @@
                 <div class="transport-controls">
                     <button
                         type="button"
-                        class="transport-controls__button"
+                        class="transport-icon-button play-button"
                         :class="{ active: isPlaying && !isBusy }"
                         :title="t( isPlaying && !isBusy ? 'stop' : 'play')"
                         :disabled="isBusy"
                         @click="isPlaying && !isBusy ? stopPlayback() : startPlayback()"
                     >
-                        <i :class="[ isPlaying ? 'icon-stop' : 'icon-play' ]"></i>
+                        <img v-if="isPlaying" src="@/assets/icons/icon-stop.svg" />
+                        <img v-else src="@/assets/icons/icon-play.svg" />
                     </button>
                     <div class="toggle-control">
                         <label>{{ t( "loop" ) }}</label>
@@ -875,23 +876,14 @@ export default {
 .transport-controls {
     padding: variables.$spacing-xsmall 0 0 0;
 
-    .transport-controls__button {
-        cursor: pointer;
-        background-color: colors.$background;
-        border: 0;
-        padding: 0;
-
-        &:hover {
-            background-color: colors.$swatch-3;
-        }
-
-        &.active {
-            background-color: colors.$swatch-2;
-        }
-
-        i:before {
-            margin: variables.$spacing-xxsmall variables.$spacing-xsmall;
-        }
+    .transport-icon-button {
+        @include transporter.sequencerButtons();
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        width: variables.$spacing-large;
+        border: 1px solid colors.$border;
+        margin-right: variables.$spacing-small;
     }
 }
 

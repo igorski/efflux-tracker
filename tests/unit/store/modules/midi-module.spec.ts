@@ -153,84 +153,139 @@ describe( "Vuex MIDI module", () => {
     });
 
     describe( "actions", () => {
-        const MOCK_STORED_PRESETS: MIDIPairingPreset[] = [
-            {
-                id: 1,
-                title: "My preset",
-                deviceId: "Some MIDI device id",
-                deviceName: "Some MIDI device",
-                pairings: [
-                    { ccid: "1", param: { paramId: "foo", instrumentIndex: 0  }},
-                    { ccid: "2", param: { paramId: "bar", instrumentIndex: 0  }},
-                ],
-            }, {
-                id: 2,
-                title: "My other preset",
-                deviceId: "Some other MIDI device id",
-                deviceName: "Some other MIDI device",
-                pairings: [
-                    { ccid: "3", param: { paramId: "baz", instrumentIndex: 0  }},
-                    { ccid: "4", param: { paramId: "qux", instrumentIndex: 0  }},
-                ],
-            },
-        ];
-
-        beforeEach(() => {
-            mockStorageGetItem.mockImplementationOnce(() => Promise.resolve( JSON.stringify( MOCK_STORED_PRESETS )));
-        });
-
-        it( "should be able to retrieve the stored presets", async () => {
-            // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
-            const result = await actions.loadPairings();
-
-            expect( mockStorageFn ).toHaveBeenCalledWith( "init" );
-            expect( mockStorageGetItem ).toHaveBeenCalledWith( PAIRING_STORAGE_KEY );
-            
-            expect( result ).toEqual( MOCK_STORED_PRESETS );
-        });
-
-        it( "should be able to save a new pairing to the stored preset list", async () => {
-            const state = createMidiState({
-                midiPortNumber: 11,
-                midiDeviceList: [
-                    { id: "abc", title: "Yet another MIDI device id", port: 11 }
-                ],
-                pairings: new Map([
-                    [ "5", { paramId: "quz",   instrumentIndex: 0  }],
-                    [ "6", { paramId: "corge", instrumentIndex: 0 }]
-                ]),
-            });
-            const getters = {
-                connectedDevice: state.midiDeviceList[ 0 ],
-            };
-            const title = "My newest preset";
-           
-            // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
-            const result = await actions.savePairing({ state, getters }, title );
-
-            expect( mockStorageSetItem ).toHaveBeenCalledWith( PAIRING_STORAGE_KEY, JSON.stringify([
-                ...MOCK_STORED_PRESETS,
+        describe( "when managing stored presets", () => {
+            const MOCK_STORED_PRESETS: MIDIPairingPreset[] = [
                 {
-                    id: 3,
-                    title,
-                    deviceId: getters.connectedDevice.id,
-                    deviceName: getters.connectedDevice.title,
+                    id: 1,
+                    title: "My preset",
+                    deviceId: "Some MIDI device id",
+                    deviceName: "Some MIDI device",
                     pairings: [
-                        { ccid: "5", param: { paramId: "quz",   instrumentIndex: 0 }},
-                        { ccid: "6", param: { paramId: "corge", instrumentIndex: 0 }},
+                        { ccid: "1", param: { paramId: "foo", instrumentIndex: 0  }},
+                        { ccid: "2", param: { paramId: "bar", instrumentIndex: 0  }},
                     ],
-                }
-            ]));
-            expect( result ).toBe( true );
+                }, {
+                    id: 2,
+                    title: "My other preset",
+                    deviceId: "Some other MIDI device id",
+                    deviceName: "Some other MIDI device",
+                    pairings: [
+                        { ccid: "3", param: { paramId: "baz", instrumentIndex: 0  }},
+                        { ccid: "4", param: { paramId: "qux", instrumentIndex: 0  }},
+                    ],
+                },
+            ];
+
+            beforeEach(() => {
+                mockStorageGetItem.mockImplementationOnce(() => Promise.resolve( JSON.stringify( MOCK_STORED_PRESETS )));
+            });
+
+            it( "should be able to retrieve the stored presets", async () => {
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                const result = await actions.loadPairings();
+
+                expect( mockStorageFn ).toHaveBeenCalledWith( "init" );
+                expect( mockStorageGetItem ).toHaveBeenCalledWith( PAIRING_STORAGE_KEY );
+                
+                expect( result ).toEqual( MOCK_STORED_PRESETS );
+            });
+
+            it( "should be able to save a new pairing to the stored preset list", async () => {
+                const state = createMidiState({
+                    midiPortNumber: 11,
+                    midiDeviceList: [
+                        { id: "abc", title: "Yet another MIDI device id", port: 11 }
+                    ],
+                    pairings: new Map([
+                        [ "5", { paramId: "quz",   instrumentIndex: 0  }],
+                        [ "6", { paramId: "corge", instrumentIndex: 0 }]
+                    ]),
+                });
+                const getters = {
+                    connectedDevice: state.midiDeviceList[ 0 ],
+                };
+                const title = "My newest preset";
+            
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                const result = await actions.savePairing({ state, getters }, title );
+
+                expect( mockStorageSetItem ).toHaveBeenCalledWith( PAIRING_STORAGE_KEY, JSON.stringify([
+                    ...MOCK_STORED_PRESETS,
+                    {
+                        id: 3,
+                        title,
+                        deviceId: getters.connectedDevice.id,
+                        deviceName: getters.connectedDevice.title,
+                        pairings: [
+                            { ccid: "5", param: { paramId: "quz",   instrumentIndex: 0 }},
+                            { ccid: "6", param: { paramId: "corge", instrumentIndex: 0 }},
+                        ],
+                    }
+                ]));
+                expect( result ).toBe( true );
+            });
+
+            it( "should be able to remove an individual pairing from the stored preset list", async () => {
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                await actions.deletePairing({}, MOCK_STORED_PRESETS[ 0 ]);
+
+                expect( mockStorageSetItem ).toHaveBeenCalledWith(
+                    PAIRING_STORAGE_KEY, JSON.stringify([ MOCK_STORED_PRESETS[ 1 ]])
+                );
+            });
         });
 
-        it( "should be able to remove an individual pairing from the stored preset list", async () => {
-            // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
-            await actions.deletePairing({}, MOCK_STORED_PRESETS[ 0 ]);
+        describe( "when managing a previously selected MIDI device", () => {
+            const state = createMidiState({
+                midiDeviceList: [
+                    { id: "foo", title: "Device 1", port: 3 },
+                    { id: "bar", title: "Device 2", port: 2 },
+                    { id: "baz", title: "Device 3", port: 1 },
+                ],
+            });
 
-            expect( mockStorageSetItem ).toHaveBeenCalledWith(
-                PAIRING_STORAGE_KEY, JSON.stringify([ MOCK_STORED_PRESETS[ 1 ]])
-            );
+            it( "should be able to store the device id into local storage", () => {
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                actions.saveDevice({}, "bar" );
+
+                expect( mockStorageSetItem ).toHaveBeenCalledWith( "Efflux_midi_deviceId", "bar" );
+            });
+
+            it( "should be able to restore a previously stored device by its id", async () => {
+                const commit = vi.fn();
+
+                mockStorageGetItem.mockResolvedValueOnce( "bar" );
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                await actions.loadPreviousDevice({ state, commit });
+
+                expect( commit ).toHaveBeenCalledWith( "setMidiPortNumber", 2 );
+            });
+
+            it( "should by default select the first available device when a stored device id is not available", async () => {
+                const commit = vi.fn();
+
+                mockStorageGetItem.mockResolvedValueOnce( "" );
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                await actions.loadPreviousDevice({ state, commit });
+
+                expect( commit ).toHaveBeenCalledWith( "setMidiPortNumber", 3 );
+            });
+
+            it( "should not store the same device id if its the restored device", async () => {
+                mockStorageGetItem.mockResolvedValueOnce( "bar" );
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                await actions.loadPreviousDevice({ state, commit: vi.fn() });
+
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                actions.saveDevice({}, "bar" );
+
+                expect( mockStorageSetItem ).not.toHaveBeenCalled();
+
+                // @ts-expect-error Not all constituents of type 'Action<MidiState, any>' are callable
+                actions.saveDevice({}, "foo" );
+
+                expect( mockStorageSetItem ).toHaveBeenCalledWith( "Efflux_midi_deviceId", "foo" );
+            });
         });
     });
 });

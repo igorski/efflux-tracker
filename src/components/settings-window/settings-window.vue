@@ -1,7 +1,7 @@
 /**
 * The MIT License (MIT)
 *
-* Igor Zinken 2016-2023 - https://www.igorski.nl
+* Igor Zinken 2016-2026 - https://www.igorski.nl
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of
 * this software and associated documentation files (the "Software"), to deal in
@@ -110,7 +110,7 @@
 
 <script lang="ts">
 import { type ComposerTranslation, useI18n } from "vue-i18n";
-import { mapState, mapGetters, mapMutations } from "vuex";
+import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import { zMIDI } from "zmidi";
 import ToggleButton from "@/components/third-party/vue-js-toggle-button/ToggleButton.vue";
 import SelectBox from "@/components/forms/select-box.vue";
@@ -190,11 +190,11 @@ export default {
             },
         },
         portNumber: {
-            get(): string {
-                return this.midiPortNumber.toString();
+            get(): number {
+                return this.midiPortNumber;
             },
-            set( value: string ): void {
-                this.setMidiPortNumber( parseFloat( value ));
+            set( value: number ): void {
+                this.setMidiPortNumber( value );
             }
         },
         paramFormatOptions(): { label: string, value: string }[] {
@@ -209,7 +209,7 @@ export default {
             }
             return this.midiDeviceList.map(({ title, port }) => ({
                 label: title,
-                value: port.toString()
+                value: port,
             }));
         },
     },
@@ -228,6 +228,10 @@ export default {
             this.showNotification({ message:
                 this.t( "midiEnabled", { device: `${device.manufacturer} ${device.name}` })
             });
+            this.saveDevice( device.id );
+        },
+        midiConnected( _value: boolean ): void {
+            this.loadPreviousDevice();
         },
     },
     unmounted(): void {
@@ -236,6 +240,10 @@ export default {
         }
     },
     methods: {
+        ...mapActions([
+            "loadPreviousDevice",
+            "saveDevice",
+        ]),
         ...mapMutations([
             "saveSetting",
             "showNotification",
@@ -261,12 +269,6 @@ export default {
                 return;
             }
             this.publishMessage( PubSubMessages.MIDI_CONNECTED );
-
-            // when there is no selected port yet, auto select first device
-            // as soon as one becomes available
-            if ( this.midiPortNumber === -1 && this.midiDeviceList.length > 0 ) {
-                this.setMidiPortNumber( this.midiDeviceList[ 0 ].port );
-            }
         },
         handleMIDIconnectFailure(): void {
             this.showNotification({ title: this.t( "error" ), message: this.t( "midiFailure" ) });

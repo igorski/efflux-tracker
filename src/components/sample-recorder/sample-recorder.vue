@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2021 - https://www.igorski.nl
+ * Igor Zinken 2021-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -75,12 +75,15 @@ import { getAudioContext } from "@/services/audio-service";
 import { createAnalyser, supportsAnalysis } from "@/services/audio/analyser";
 import { loadSample } from "@/services/audio/sample-loader";
 import SelectBox from "@/components/forms/select-box.vue";
+import StorageUtil from "@/utils/storage-util";
 import TimeUtil from "@/utils/time-util";
 
 import messages from "./messages.json";
 
 const C = Math.PI * 180; // 180 == twice the circle R attribute value
 const MAX_DURATION = 10000;
+
+const STORED_INPUT_DEVICE = "Efflux_input_deviceId";
 
 export default {
     emits: [ "close" ],
@@ -89,7 +92,7 @@ export default {
     },
     data: () => ({
         inputs: [],
-        selectedInput: "0",
+        selectedInput: 0,
         pct: C,
         isRecording: false,
         performAnalysis: false,
@@ -102,9 +105,19 @@ export default {
         ...mapState([
             "mediaConnected",
         ]),
-        availableInputs(): { label: string, value: string }[] {
+        availableInputs(): { label: string, value: number }[] {
             return this.inputs
-                .map(( input, index ) => ({ label: input.label || this.t( "input" ), value : index.toString() }));
+                .map(( input, index ) => ({ label: input.label || this.t( "input" ), value : index }));
+        },
+    },
+    watch: {
+        selectedInput( index: number ): void {
+            const device = this.inputs[ index ];
+            if ( device ) {
+                try {
+                    StorageUtil.setItem( STORED_INPUT_DEVICE, device.deviceId );
+                } catch {} // may fail gracefully
+            }
         },
     },
     async created(): Promise<void> {
@@ -114,6 +127,28 @@ export default {
             // once we have permission, we immediately request the available audio inputs
             const devices = await navigator.mediaDevices.enumerateDevices();
             this.inputs = devices.filter(({ kind }) => kind === "audioinput" );
+
+            StorageUtil.init();
+
+            let selectInput = -1;
+            if ( StorageUtil.isAvailable() ) {
+                try {
+                    // in case a previous session selected an input device, reselect
+                    // it when it is still available
+
+                    const savedDeviceId = await StorageUtil.getItem( STORED_INPUT_DEVICE );
+                    if ( savedDeviceId ) {
+                        const index = this.inputs.findIndex(({ deviceId }) => deviceId === savedDeviceId );
+                        if ( index > -1 ) {
+                            selectInput = index;
+                        }
+                    }
+                } catch {} // no saved device yet, allowed to fail gracefully
+            }
+            if ( selectInput === -1 ) {
+                selectInput = devices.findIndex(({ deviceId }) => deviceId === "default" ) ?? 0;
+            }
+            this.selectedInput = selectInput;
         } catch {
             this.handleError();
         }
@@ -135,7 +170,7 @@ export default {
                 // 1. connect input device
 
                 const stream = await navigator.mediaDevices.getUserMedia({
-                    audio: { deviceId : this.inputs[ parseFloat( this.selectedInput )].deviceId }
+                    audio: { deviceId : this.inputs[ this.selectedInput ].deviceId }
                 });
 
                 // 2. prepare analyser to monitor input

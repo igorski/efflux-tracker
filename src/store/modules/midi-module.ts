@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -61,6 +61,9 @@ export const createMidiState = ( props?: Partial<MIDIState> ): MIDIState => ({
     pairings: new Map(),
     ...props
 });
+
+const STORED_MIDI_DEVICE = "Efflux_midi_deviceId";
+let restoredDeviceId = "";
 
 async function retrievePresets(): Promise<MIDIPairingPreset[]> {
     try {
@@ -128,6 +131,42 @@ const MIDIModule: Module<MIDIState, any> = {
         loadPairings(): Promise<MIDIPairingPreset[]> {
             StorageUtil.init();
             return retrievePresets();
+        },
+        async loadPreviousDevice( context: ActionContext<MIDIState, any> ): Promise<void> {
+            const { state, commit } = context;
+            StorageUtil.init();
+
+            let port = -1;
+            try {
+                // in case a previous session selected an input device, reselect
+                // it when it is still available
+
+                const savedDeviceId = await StorageUtil.getItem( STORED_MIDI_DEVICE );
+                if ( savedDeviceId ) {
+                    const device = state.midiDeviceList.find(({ id }) => id === savedDeviceId );
+                    if ( device ) {
+                        restoredDeviceId = savedDeviceId;
+                        port = device.port;
+                    }
+                }
+            } catch {} // may fail gracefully
+            
+            if ( port === -1 && state.midiDeviceList.length > 0 ) {
+                port = state.midiDeviceList[ 0 ].port; // no previous device stored, select first available one
+            }
+            
+            if ( port !== -1 ) {
+                commit( "setMidiPortNumber", port );
+            }
+        },
+        saveDevice( _context: ActionContext<MIDIState, any>, deviceId: string ): void {
+            if ( restoredDeviceId === deviceId ) {
+                return;
+            }
+            StorageUtil.init();
+            try {
+                StorageUtil.setItem( STORED_MIDI_DEVICE, deviceId );
+            } catch {}
         },
         async savePairing( context: ActionContext<MIDIState, any>, presetName: string ): Promise<boolean> {
             const { state, getters } = context;
