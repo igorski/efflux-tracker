@@ -49,7 +49,7 @@
                 </li>
             </template>
             <li v-else>
-                <p>{{ t( "noPresetsAvailable" ) }}</p>
+                <p class="midi-preset-manager__description">{{ t( "noPresetsAvailable" ) }}</p>
             </li>
         </ul>
         <hr class="divider divider--bottom" />
@@ -191,6 +191,10 @@ $headerFooterHeight: 104px;
         width: calc(100% + #{variables.$spacing-large * 2});
         margin-left: -( variables.$spacing-large );
         margin-bottom: 0;
+    }
+
+    &__description {
+        @include typography.bodyText();
     }
 
     @include mixins.componentIdeal( $width, $height ) {

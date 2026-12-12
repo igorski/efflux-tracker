@@ -48,7 +48,7 @@ fieldset {
         color: colors.$swatch-1;
         @include typography.toolFont();
     }
-    border: 1px solid grey;
+    border: 1px solid colors.$border;
     border-radius: variables.$spacing-small;
     padding: variables.$spacing-medium variables.$spacing-large;
     margin-bottom: variables.$spacing-medium;

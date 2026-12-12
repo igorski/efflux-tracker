@@ -27,7 +27,7 @@
         </div>
         <hr class="divider" />
         <div class="content">
-            <p>{{ t( "conversionExpl" ) }}</p>
+            <p class="explanation">{{ t( "conversionExpl" ) }}</p>
         </div>
         <hr class="divider" />
         <div class="footer">
@@ -94,6 +94,7 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/transporter";
+@use "@/styles/typography";
 
 $width: 450px;
 $height: 270px;
@@ -107,6 +108,10 @@ $height: 270px;
         width: calc(100% + #{variables.$spacing-large * 2});
         margin-left: -( variables.$spacing-large );
         margin-bottom: variables.$spacing-medium;
+    }
+
+    .explanation {
+        @include typography.bodyText();
     }
 
     @include mixins.componentIdeal( $width, $height ) {

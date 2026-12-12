@@ -162,7 +162,7 @@ export default {
 @use "@/styles/typography";
 
 $width: 550px;
-$height: 474px;
+$height: 438px;
 
 .welcome {
     @include mixins.editorComponent();
@@ -234,6 +234,7 @@ $height: 474px;
     @include mixins.componentIdeal( $width, $height ) {
         display: flex;
         justify-content: space-between;
+        align-items: center;
     }
 
     @include mixins.componentFallback( $width, $height ) {

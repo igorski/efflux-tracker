@@ -222,11 +222,11 @@ export default {
         }
 
         &--selected {
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
         }
         
         &--active {
-            background-color: colors.$color-3;
+            background-color: colors.$swatch-3;
         }
     }
 

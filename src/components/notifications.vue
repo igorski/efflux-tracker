@@ -143,6 +143,7 @@ export default {
         }
 
         &__message {
+            @include typography.bodyText();
             color: #b6b6b6;
             margin: variables.$spacing-xsmall 0;
         }

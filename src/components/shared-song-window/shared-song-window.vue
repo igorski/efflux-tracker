@@ -179,6 +179,7 @@ $height: 475px;
 }
 
 .text {
+    @include typography.bodyText();
     text-align: left;
 }
 

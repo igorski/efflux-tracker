@@ -233,6 +233,7 @@ $headerFooterHeight: 134px;
 
     .header {
         &__explanation {
+            @include typography.bodyText();
             display: block;
             padding: variables.$spacing-small 0 0;
         }

@@ -524,6 +524,7 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+@use "@/styles/_colors";
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/tabs";
@@ -573,7 +574,7 @@ $large-height: 800px;
     .tabbed-content {
         @include mixins.boxSize();
 
-        border: 1px solid grey;
+        border: 1px solid colors.$border;
         padding: variables.$spacing-medium;
 
         &.active {
