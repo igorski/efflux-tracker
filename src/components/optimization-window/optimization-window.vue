@@ -48,7 +48,6 @@
                 @click="optimize()"
             >{{ t( "optimize" ) }}</button>
         </div>
-        <hr class="divider" />
         <div class="footer"></div>
     </div>
 </template>
@@ -220,7 +219,7 @@ export default {
 @use "@/styles/typography";
 
 $width: 450px;
-$height: 330px;
+$height: 316px;
 
 .optimization-window {
     @include mixins.editorComponent();
