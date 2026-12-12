@@ -60,7 +60,7 @@ import { mapState, mapGetters, mapMutations } from "vuex";
 import ModalWindows from "@/definitions/modal-windows";
 import { getJamEventLength } from "@/model/actions/event-actions";
 import { ACTION_NOTE_OFF } from "@/model/types/audio-event";
-import { type Pattern } from "@/model/types/pattern";
+import { type EffluxChannel } from "@/model/types/channel";
 import Pitch from "@/services/audio/pitch";
 import { getMeasureDurationInSeconds } from "@/utils/audio-math";
 import messages from "./messages.json";
@@ -105,7 +105,8 @@ export default {
             "activeSong",
             "isPlaying",
         ]),
-        pattern(): Pattern {
+        // a JamChannel.patterns entry is an EffluxChannel type
+        patternEvents(): EffluxChannel {
             const pattern = this.channel.patterns[ this.patternIndex ];
             if ( pattern.at( -1 )?.action === ACTION_NOTE_OFF ) {
                 return pattern.slice( 0, -1 ); // last non-visible event can be dropped
@@ -113,7 +114,7 @@ export default {
             return pattern;
         },
         eventList(): EventEntry[] {
-            const sorted = this.pattern.filter( Boolean ).sort(( a, b ) => {
+            const sorted = this.patternEvents.filter( Boolean ).sort(( a, b ) => {
                 if ( !a || !b ) {
                     return 0;
                 }
@@ -132,14 +133,14 @@ export default {
             if ( sorted.length === 0 ) {
                 return [];
             }
-            return this.pattern.map(( event, index ) => {
-                let nextIndex = this.pattern.findIndex(( event, compareIndex ) => {
+            return this.patternEvents.map(( event, index ) => {
+                let nextIndex = this.patternEvents.findIndex(( event, compareIndex ) => {
                     return compareIndex > index && !!event;
                 });
                 if ( nextIndex === -1 ) {
-                    nextIndex = this.pattern.length - 1;
+                    nextIndex = this.patternEvents.length - 1;
                 }
-                const length = getJamEventLength( this.pattern, index );
+                const length = getJamEventLength( this.patternEvents, index );
                 return {
                     note: event?.note,
                     octave: event?.octave,
@@ -160,7 +161,7 @@ export default {
             };
         },
         sequencerPositionStyle(): Record<string, string> {
-            const stepsInPattern = this.pattern.length;
+            const stepsInPattern = this.patternEvents.length;
             const diff = this.stepPrecision / stepsInPattern;
 
             const playingStep = Math.floor( this.currentStep / diff ) % stepsInPattern;
@@ -182,7 +183,7 @@ export default {
         },
     },
     created(): void {
-        this.entryWidth = 100 / this.pattern.length;
+        this.entryWidth = 100 / this.patternEvents.length;
         this.lastStep = 0;
     },
     methods: {

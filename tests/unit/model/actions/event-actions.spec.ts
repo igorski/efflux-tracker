@@ -8,6 +8,7 @@ import EventFactory from "@/model/factories/event-factory";
 import PatternFactory from "@/model/factories/pattern-factory";
 import SongFactory from "@/model/factories/song-factory";
 import { type EffluxAudioEvent, ACTION_AUTO_ONLY, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
+import { type EffluxChannel } from "@/model/types/channel";
 import { EffluxSongType } from "@/model/types/song";
 import EventUtil from "@/utils/event-util";
 import { createMockStore } from "../../mocks";
@@ -113,7 +114,7 @@ describe( "Event actions", () => {
     });
 
     describe( "when getting the length (in steps) for a jam songs pattern event", () => {
-        const pattern = [
+        const channelEvents: EffluxChannel = [
             EventFactory.create( 0, "C", 3, ACTION_NOTE_ON ),
             EventFactory.create( 0, "D", 3, ACTION_NOTE_ON ),
             0,
@@ -123,19 +124,19 @@ describe( "Event actions", () => {
         ];
 
         it( "should report a single step for a note on event followed by another note on event", () => {
-            expect( getJamEventLength( pattern, 0 )).toEqual( 1 );
+            expect( getJamEventLength( channelEvents, 0 )).toEqual( 1 );
         });
 
         it( "should report a single step for an automation event preceding a note on event", () => {
-            expect( getJamEventLength( pattern, 3 )).toEqual( 1 );
+            expect( getJamEventLength( channelEvents, 3 )).toEqual( 1 );
         });
 
         it( "should report a single step for an empty slot", () => {
-            expect( getJamEventLength( pattern, 2 )).toEqual( 1 );
+            expect( getJamEventLength( channelEvents, 2 )).toEqual( 1 );
         });
 
         it( "should report four steps for a note on event followed by another note on event after empty or automation events", () => {
-            expect( getJamEventLength( pattern, 1 )).toEqual( 4 );
+            expect( getJamEventLength( channelEvents, 1 )).toEqual( 4 );
         });
     });
 

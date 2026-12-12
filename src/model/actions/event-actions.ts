@@ -23,8 +23,7 @@
 import type { Store } from "vuex";
 import EventFactory from "@/model/factories/event-factory";
 import { type EffluxAudioEvent, ACTION_AUTO_ONLY, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
-import { type EffluxChannelEntry } from "@/model/types/channel";
-import { type EffluxPattern } from "@/model/types/pattern";
+import { type EffluxChannel, type EffluxChannelEntry } from "@/model/types/channel";
 import { type EffluxSong, EffluxSongType } from "@/model/types/song";
 import type { EffluxState } from "@/store";
 import EventUtil from "@/utils/event-util";
@@ -73,11 +72,12 @@ export function nonExistentOrAutomationOnly( event?: EffluxChannelEntry ): boole
  * Gets the length (in pattern steps) for an event inside a jam pattern
  * (meaning the event duration never exceeds a single, looped pattern)
  */
-export function getJamEventLength( pattern: EffluxPattern, eventIndex: number ): number {
+export function getJamEventLength( channel: EffluxChannel, eventIndex: number ): number {
     let length = 1;
-    if ( pattern[ eventIndex ]?.action === ACTION_NOTE_ON ) {
-        for ( let i = eventIndex + 1, l = pattern.length; i < l; ++i ) {
-            if ( !nonExistentOrAutomationOnly( pattern[ i ] )) {
+    const event = channel[ eventIndex ] as EffluxAudioEvent;
+    if ( event?.action === ACTION_NOTE_ON ) {
+        for ( let i = eventIndex + 1, l = channel.length; i < l; ++i ) {
+            if ( !nonExistentOrAutomationOnly( channel[ i ] )) {
                 break;
             }
             ++length;

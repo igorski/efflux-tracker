@@ -150,6 +150,7 @@ import resizeEvent from "@/model/actions/event-resize";
 import clearChannelAutomation from "@/model/actions/channel-param-clear";
 import EventFactory from "@/model/factories/event-factory";
 import { type EffluxAudioEvent, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
+import { type EffluxChannel } from "@/model/types/channel";
 import { type Instrument } from "@/model/types/instrument";
 import { type Pattern } from "@/model/types/pattern";
 import Pitch from "@/services/audio/pitch";
@@ -224,7 +225,7 @@ export default {
         pattern(): Pattern {
             return this.activeSong.patterns[ this.activePatternIndex ];
         },
-        patternEvents(): EffluxAudioEvent[] {
+        patternEvents(): EffluxChannel {
             return this.pattern.channels[ this.selectedInstrument ];
         },
         rowEvents(): Record<string, PianoRollEvent[]> {
