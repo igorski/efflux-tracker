@@ -230,7 +230,7 @@ export default {
         @include typography.toolFont();
         background: none;
         border: 0;
-        color: colors.$color-editor-background;
+        color: colors.$editor-background;
         width: 100%;
         cursor: pointer;
 

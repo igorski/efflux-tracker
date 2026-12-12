@@ -30,7 +30,7 @@
 @mixin smallText() {
     font-size: 85%;
     padding: variables.$spacing-medium;
-    border: 1px solid colors.$color-border;
+    border: 1px solid colors.$border;
     border-radius: variables.$spacing-medium;
     -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
        -moz-box-sizing: border-box; /* Firefox, other Gecko */

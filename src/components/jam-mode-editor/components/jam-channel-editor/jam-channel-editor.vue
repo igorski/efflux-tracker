@@ -215,7 +215,7 @@ $button-height: 26px;
 @mixin controlButton() {
     width: 24px;
     height: 24px;
-    border: 1px solid colors.$color-editor-background;
+    border: 1px solid colors.$editor-background;
     border-radius: 0;
     margin: 0 variables.$spacing-xxsmall 0 0;
 }
@@ -223,11 +223,11 @@ $button-height: 26px;
 .jam-channel-editor {
     position: relative;
     display: inline-block;
-    border: variables.$spacing-xxsmall solid colors.$color-form-background; // color matches editor background
+    border: variables.$spacing-xxsmall solid colors.$form-background; // color matches editor background
     border-bottom-width: variables.$spacing-xsmall;
     padding: 0 variables.$spacing-medium variables.$spacing-small;
     box-sizing: border-box;
-    background-color: colors.$color-jam-channel-background;
+    background-color: colors.$jam-channel-background;
 
     @include mixins.large() {
         width: variables.$jam-channel-editor-width;
@@ -241,10 +241,10 @@ $button-height: 26px;
 
     &--selected {
         background-color: #b6b6b6;
-        color: colors.$color-form-background;
+        color: colors.$form-background;
 
         button {
-            border-color: colors.$color-border;
+            border-color: colors.$border;
         }
     }
 
@@ -276,7 +276,7 @@ $button-height: 26px;
             background: transparent;
 
             &--highlight {
-                background-color: colors.$color-4;
+                background-color: colors.$swatch-4;
                 border: 0;
             }
         }
@@ -302,23 +302,23 @@ $button-height: 26px;
             box-sizing: border-box;
             text-align: center;
             padding: variables.$spacing-xxsmall 0;
-            border: 1px solid colors.$color-border;
+            border: 1px solid colors.$border;
             // border-radius: 3px;
             @include typography.toolFont();
 
             &:hover {
-                background-color: colors.$color-2;
+                background-color: colors.$swatch-2;
                 color: #000;
             }
 
             &--queued {
                 @include animation.animationBlink( .5s );
-                background-color: colors.$color-4;
+                background-color: colors.$swatch-4;
                 color: #000;
             }
 
             &--playing {
-                background-color: colors.$color-5 !important;
+                background-color: colors.$swatch-5 !important;
                 color: #000 !important;
             }
 

@@ -142,7 +142,7 @@ export default {
 
 .vs__dropdown-toggle {
     border-radius: variables.$spacing-small;
-    background-color: colors.$color-1;
+    background-color: colors.$swatch-1;
 }
 .vs--disabled {
     .vs__dropdown-toggle {

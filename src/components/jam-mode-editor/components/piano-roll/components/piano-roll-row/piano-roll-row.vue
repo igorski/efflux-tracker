@@ -337,11 +337,11 @@ export default {
 @use "@/styles/typography";
 
 .piano-roll-row {
-    background-color: colors.$color-pattern-even;
+    background-color: colors.$pattern-even;
  
     &__name {
         @include typography.toolFont();
-        background-color: colors.$color-editor-background;
+        background-color: colors.$editor-background;
         border: 0;
         width: variables.$piano-roll-name-width;
 
@@ -360,13 +360,13 @@ export default {
         min-width: variables.$piano-roll-column-width;
         max-width: variables.$piano-roll-column-width;
         box-sizing: border-box;
-        border: 1px solid colors.$color-pattern-odd;
+        border: 1px solid colors.$pattern-odd;
         border-right: none;
         border-top: none;
         border-bottom: none;
 
         &:hover {
-            background-color: colors.$color-3;
+            background-color: colors.$swatch-3;
             color: #000;
         }
 
@@ -375,23 +375,23 @@ export default {
         }
 
         &--line {
-            border-left: 1px solid colors.$color-editor-background;
+            border-left: 1px solid colors.$editor-background;
         }
 
         &--dragging {
-            background-color: colors.$color-4;
-            border-color: colors.$color-4;
+            background-color: colors.$swatch-4;
+            border-color: colors.$swatch-4;
         }
 
         &-content {
             cursor: move;
             position: relative;
-            background-color: colors.$color-2;
+            background-color: colors.$swatch-2;
             height: 20px;
             box-sizing: border-box;
 
             &--playing {
-                background-color: colors.$color-1;
+                background-color: colors.$swatch-1;
             }
         }
 
@@ -400,7 +400,7 @@ export default {
             position: absolute;
             right: 0;
             top: 0;
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
             height: inherit;
             width: 10px;
         }

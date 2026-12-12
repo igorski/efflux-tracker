@@ -222,7 +222,7 @@ $height: 474px;
     }
 
     .button--secondary {
-        background-color: colors.$color-4;
+        background-color: colors.$swatch-4;
 
         &:hover {
             background-color: #FFF;

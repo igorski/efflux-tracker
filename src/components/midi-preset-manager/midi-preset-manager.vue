@@ -234,7 +234,7 @@ $headerFooterHeight: 104px;
         align-items: center;
         width: 100%;
         padding: variables.$spacing-small variables.$spacing-large;
-        background-color: colors.$color-pattern-even;
+        background-color: colors.$pattern-even;
 
         .title, .device, .action-button {
             display: inline-block;
@@ -267,12 +267,12 @@ $headerFooterHeight: 104px;
         }
 
         &:nth-child(even) {
-            background-color: colors.$color-pattern-odd;
+            background-color: colors.$pattern-odd;
             /*color: #FFF;*/
         }
 
         &:hover {
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
             color: #000;
 
             .action-button {

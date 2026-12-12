@@ -472,7 +472,7 @@ $stepHeight: 32px;
 .pattern-track-list-container {
     position: relative;
     overflow: auto;
-    background-color: colors.$color-form-background;
+    background-color: colors.$form-background;
 
     @include mixins.ideal() {
         overflow-x: hidden; // no need to show scroll
@@ -484,9 +484,9 @@ $stepHeight: 32px;
         overflow-y: hidden; // no vertical scrollbar during playback
 
         .pattern li {
-            background-color: colors.$color-pattern-even;
+            background-color: colors.$pattern-even;
             border-top-color: #000;
-            border-bottom-color: colors.$color-pattern-odd;
+            border-bottom-color: colors.$pattern-odd;
             // the below effectively cancel out selection outlines during playback
             border-left: none;
             border-right: none;
@@ -496,7 +496,7 @@ $stepHeight: 32px;
 
 .pattern-track-list {
     @include mixins.inlineFlex();
-    background-color: colors.$color-editor-background;
+    background-color: colors.$editor-background;
 
     .wrapper {
         width: $fullPatternListWidth;
@@ -549,7 +549,7 @@ $stepHeight: 32px;
 
 .pattern {
     width: $patternWidth;
-    background-color: colors.$color-pattern-even;
+    background-color: colors.$pattern-even;
 
     &:before {
         position: absolute;
@@ -566,43 +566,43 @@ $stepHeight: 32px;
 
     &:nth-child(2) {
         .note, .module-value {
-            color: colors.$color-instrument-1;
+            color: colors.$instrument-1;
         }
     }
 
     &:nth-child(3) {
         .note, .module-value {
-            color: colors.$color-instrument-2;
+            color: colors.$instrument-2;
         }
     }
 
     &:nth-child(4) {
         .note, .module-value {
-            color: colors.$color-instrument-3;
+            color: colors.$instrument-3;
         }
     }
 
     &:nth-child(5) {
         .note, .module-value {
-            color: colors.$color-instrument-4;
+            color: colors.$instrument-4;
         }
     }
 
     &:nth-child(6) {
         .note, .module-value {
-            color: colors.$color-instrument-5;
+            color: colors.$instrument-5;
         }
     }
 
     &:nth-child(7) {
         .note, .module-value {
-            color: colors.$color-instrument-6;
+            color: colors.$instrument-6;
         }
     }
 
     &:nth-child(8) {
         .note, .module-value {
-            color: colors.$color-instrument-7;
+            color: colors.$instrument-7;
         }
     }
 }
@@ -626,31 +626,31 @@ $stepHeight: 32px;
         background-color: rgba(255,255,255,.15) !important;
         span {
             color: #000 !important;
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
             transition: none;
         }
     }
 
     &:nth-child(odd) {
-        background-color: colors.$color-pattern-odd;
-        border-color: colors.$color-pattern-odd;
+        background-color: colors.$pattern-odd;
+        border-color: colors.$pattern-odd;
     }
 
     &.spacer {
-        background-color: colors.$color-pattern-even;
+        background-color: colors.$pattern-even;
         border-color: #000;
         border-top: transparent;
     }
 
     &.active, &:hover {
-        border: 2px solid colors.$color-1;
+        border: 2px solid colors.$swatch-1;
         z-index: 1;
     }
 
     &.selected {
         transition: none;
-        background-color: colors.$color-2;
-        border-color: colors.$color-2;
+        background-color: colors.$swatch-2;
+        border-color: colors.$swatch-2;
         color: #000 !important;
 
         span {
@@ -667,7 +667,7 @@ $stepHeight: 32px;
         @include mixins.noEvents();
 
         &.active {
-            background-color: colors.$color-1;
+            background-color: colors.$swatch-1;
             color: #000 !important;
         }
 
@@ -679,7 +679,7 @@ $stepHeight: 32px;
             width: 33%;
             text-transform: uppercase;
             text-align: right;
-            color: colors.$color-instrument-8;
+            color: colors.$instrument-8;
 
             &.empty {
                 color: #b6b6b6;
@@ -704,7 +704,7 @@ $stepHeight: 32px;
 
         &.module-value {
             width: 26%;
-            color: colors.$color-instrument-8;
+            color: colors.$instrument-8;
         }
     }
 }

@@ -262,7 +262,7 @@ export default {
     color: #FFF !important;
 
     &:hover {
-        color: colors.$color-1 !important;
+        color: colors.$swatch-1 !important;
     }
 }
 

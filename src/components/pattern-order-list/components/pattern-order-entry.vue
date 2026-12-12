@@ -93,25 +93,25 @@ $button-height: 26px;
     text-align: center;
     margin: 0 variables.$spacing-xxsmall 0 0;
     padding: variables.$spacing-xxsmall 0;
-    border: 1px solid colors.$color-border;
+    border: 1px solid colors.$border;
     border-radius: 3px;
     @include typography.toolFont();
 
     &:hover,
     &--has-context-menu {
-        background-color: colors.$color-2;
+        background-color: colors.$swatch-2;
         color: #000;
     }
 
     &--active {
-        background-color: colors.$color-1;
+        background-color: colors.$swatch-1;
         color: #000;
     }
 
     &__context-menu {
         position: absolute;
         z-index: 1;
-        background-color: colors.$color-3;
+        background-color: colors.$swatch-3;
         top: $button-height;
         left: 0;
         padding: 0 variables.$spacing-xxsmall;

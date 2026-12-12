@@ -296,7 +296,7 @@ $headerFooterHeightNoExpl: 102px;
         width: 100%;
         padding: #{variables.$spacing-small - variables.$spacing-xxsmall} variables.$spacing-large;
         cursor: pointer;
-        background-color: colors.$color-pattern-even;
+        background-color: colors.$pattern-even;
 
         .title, .date {
             @include mixins.noEvents();
@@ -341,11 +341,11 @@ $headerFooterHeightNoExpl: 102px;
         }
 
         &:nth-child(odd) {
-            background-color: colors.$color-pattern-odd;
+            background-color: colors.$pattern-odd;
         }
 
         &:hover {
-            background-color: colors.$color-5;
+            background-color: colors.$swatch-5;
             color: #000;
 
             .action-button {

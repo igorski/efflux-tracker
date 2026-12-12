@@ -328,7 +328,7 @@ export default {
     transform-origin: center;
 
     &--bar {
-        stroke: colors.$color-2;
+        stroke: colors.$swatch-2;
     }
 }
 </style>

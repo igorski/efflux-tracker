@@ -188,7 +188,7 @@ export default {
 
 .jam-mode-editor {
     overflow-y: auto;
-    background-color: colors.$color-form-background;
+    background-color: colors.$form-background;
 
     @include mixins.mobile() {
         padding-left: (variables.$spacing-large + variables.$spacing-medium); /* to make up for fixed position pattern editor */

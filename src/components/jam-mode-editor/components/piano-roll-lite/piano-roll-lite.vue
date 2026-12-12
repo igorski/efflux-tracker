@@ -213,7 +213,7 @@ export default {
 
     &__note {
         height: 8px;
-        background-color: colors.$color-2;
+        background-color: colors.$swatch-2;
         position: absolute;
 
         &--empty {
@@ -248,7 +248,7 @@ export default {
         right: 0;
         bottom: variables.$spacing-small;
         padding: variables.$spacing-xsmall #{variables.$spacing-small - variables.$spacing-xxsmall};
-        background-color: colors.$color-jam-channel-background;
+        background-color: colors.$jam-channel-background;
         border-radius: 0;
     }
 
