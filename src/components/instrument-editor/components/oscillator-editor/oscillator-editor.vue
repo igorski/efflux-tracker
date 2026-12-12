@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -48,6 +48,8 @@
             :enabled="oscillatorEnabled"
             :instrument-index="instrumentIndex"
             :oscillator-index="oscillatorIndex"
+            :height="145"
+            :stroke-size="3"
             @invalidate="invalidate()"
         />
         <section class="oscillator-props">
@@ -394,7 +396,7 @@ export default {
 
     @media screen and ( min-width: variables.$ideal-instrument-editor-width ) {
         display: inline-block;
-        width: 550px;
+        width: variables.$oscillator-editor-width;
         padding: (variables.$spacing-large - variables.$spacing-medium);
         border: 1px solid #666;
         border-top: 1px solid #666;
@@ -421,11 +423,11 @@ export default {
 .oscillator-props {
     @include mixins.large() {
         display: flex;
+        gap: variables.$spacing-medium;
     }
 }
 
 .tuning-editor {
-    display: inline-block;
     padding: 10px variables.$spacing-medium 21px;
     @include mixins.boxSize();
     border: 1px solid #666;
@@ -438,6 +440,7 @@ export default {
 
 .envelope-editor {
     position: relative;
+    flex: 1 1 auto;
 
     @include mixins.minWidth( variables.$ideal-instrument-editor-width ) {
         margin-top: -( variables.$spacing-medium );
@@ -449,7 +452,7 @@ export default {
     }
 
     .tabbed-content {
-        padding: variables.$spacing-medium variables.$spacing-medium;
+        padding: variables.$spacing-xsmall variables.$spacing-medium variables.$spacing-medium;
         border: 1px solid #666;
         min-height: 165px;
     }

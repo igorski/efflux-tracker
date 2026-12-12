@@ -1,7 +1,7 @@
 /**
 * The MIT License (MIT)
 *
-* Igor Zinken 2016-2023 - https://www.igorski.nl
+* Igor Zinken 2016-2026 - https://www.igorski.nl
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of
 * this software and associated documentation files (the 'Software'), to deal in
@@ -38,6 +38,7 @@
         <ul class="song-list">
             <li
                 v-for="( song, index ) in mappedSongs"
+                class="song-list__entry"
                 :key="`song_${index}`"
                 @click="openSongClick( song.id )"
             >
@@ -244,6 +245,7 @@ $headerFooterHeightNoExpl: 102px;
     }
 
     &__explanation-text {
+        @include typography.bodyText();
         padding: variables.$spacing-medium 0 0;
         @include mixins.boxSize();
         width: 90%;
@@ -286,13 +288,13 @@ $headerFooterHeightNoExpl: 102px;
     width: 100%;
     overflow-y: auto;
 
-    li {
-        @include typography.titleFont();
+    &__entry {
+        @include typography.bodyText();
         @include mixins.boxSize();
         display: flex;
         align-items: center;
         width: 100%;
-        padding: variables.$spacing-small variables.$spacing-large;
+        padding: #{variables.$spacing-small - variables.$spacing-xxsmall} variables.$spacing-large;
         cursor: pointer;
         background-color: colors.$color-pattern-even;
 
@@ -320,7 +322,7 @@ $headerFooterHeightNoExpl: 102px;
         }
 */
         .action-button {
-            width: #{variables.$spacing-large + variables.$spacing-xsmall};
+            width: variables.$spacing-large;
             @include mixins.ghostButton();
 
             &:hover {

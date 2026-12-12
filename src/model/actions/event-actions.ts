@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2023 - https://www.igorski.nl
+ * Igor Zinken 2023-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -24,6 +24,7 @@ import type { Store } from "vuex";
 import EventFactory from "@/model/factories/event-factory";
 import { type EffluxAudioEvent, ACTION_AUTO_ONLY, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
 import { type EffluxChannelEntry } from "@/model/types/channel";
+import { type EffluxPattern } from "@/model/types/pattern";
 import { type EffluxSong, EffluxSongType } from "@/model/types/song";
 import type { EffluxState } from "@/store";
 import EventUtil from "@/utils/event-util";
@@ -66,6 +67,23 @@ export function nonExistentOrAutomationOnly( event?: EffluxChannelEntry ): boole
         return true;
     }
     return !!event.mp && event.action === ACTION_AUTO_ONLY;
+}
+
+/**
+ * Gets the length (in pattern steps) for an event inside a jam pattern
+ * (meaning the event duration never exceeds a single, looped pattern)
+ */
+export function getJamEventLength( pattern: EffluxPattern, eventIndex: number ): number {
+    let length = 1;
+    if ( pattern[ eventIndex ]?.action === ACTION_NOTE_ON ) {
+        for ( let i = eventIndex + 1, l = pattern.length; i < l; ++i ) {
+            if ( !nonExistentOrAutomationOnly( pattern[ i ] )) {
+                break;
+            }
+            ++length;
+        }
+    }
+    return length;
 }
 
 /**

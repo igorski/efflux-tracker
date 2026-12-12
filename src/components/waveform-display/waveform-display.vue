@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -61,6 +61,9 @@ const INSTRUMENT_COLORS = [
     "#b25050", "#b28050", "#a9b250", "#60b250", "#50b292", "#5071b2", "#8850b2", "#FF813D"
 ];
 
+// make visual display width equal to table size
+const WAVEFORM_WIDTH = Config.WAVE_TABLE_SIZE;
+
 export default {
     emits: [ "invalidate" ],
     components: {
@@ -93,11 +96,15 @@ export default {
         },
         width: {
             type: Number,
-            default: Config.WAVE_TABLE_SIZE,
+            default: WAVEFORM_WIDTH,
         },
         height: {
             type: Number,
             default: 200,
+        },
+        strokeSize: {
+            type: Number,
+            default: 3,
         },
         renderWaveformOnSilence: {
             type: Boolean,
@@ -216,6 +223,7 @@ export default {
             this.oscillator.enabled,
             this.instrumentColor
         );
+        this.wfRenderer.strokeProps.size = this.strokeSize;
         this.wfRenderer.setEditable( this.editable );
         this.canvas.addChild( this.wfRenderer );
         this.resizeWaveRenderer();
@@ -413,7 +421,8 @@ export default {
 @use "@/styles/_variables";
 // global because zCanvas injection is outside of component scope
 .waveform-canvas {
-    border-radius: variables.$spacing-small;
+    cursor: pointer;
+    border-radius: variables.$spacing-xsmall;
 }
 </style>
 

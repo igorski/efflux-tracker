@@ -324,6 +324,7 @@ $height: 575px;
             width: 50%;
 
             .description {
+                @include typography.bodyText();
                 margin-top: 0;
             }
         }

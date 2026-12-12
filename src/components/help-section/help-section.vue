@@ -169,6 +169,7 @@ export default {
 <style lang="scss" scoped>
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
+@use "@/styles/typography";
 
 .help-section {
     @include mixins.editorComponent();
@@ -186,11 +187,13 @@ export default {
     }
 
     &__content {
+        @include typography.bodyText();
         padding: variables.$spacing-small variables.$spacing-medium 0;
-        line-height: 2;
+        line-height: 1.5;
     }
 
     h4 {
+        @include typography.toolFont();
         color: #FFF;
         margin: 0;
         font-size: 110%;

@@ -159,8 +159,8 @@ export default {
             const out: FormattedColumn[] = [];
             for ( let index = 0; index < this.columns; ) {
                 const event   = this.getEventForIndex( index );
-                const width   = `${NOTE_WIDTH * event?.length}px`;
                 const colspan = event?.length ?? 1;
+                const width   = `${NOTE_WIDTH * colspan}px`;
 
                 out.push({ index, event, width, colspan, line: ( index > 0 && index % 4 === 0 ) });
 

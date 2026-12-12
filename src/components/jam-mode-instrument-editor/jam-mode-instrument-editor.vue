@@ -74,7 +74,8 @@ export default {
     transform: none;
     border: none;
     width: auto;
-
+    height: fit-content;
+    
     @include mixins.mobile() {
         height: 90px;
     }

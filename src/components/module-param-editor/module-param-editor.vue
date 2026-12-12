@@ -215,7 +215,7 @@
                 />
                 <div id="moduleInputValue" v-html="valueText"></div>
             </div>
-            <p>{{ t( "fastEditDescr" ) }}</p>
+            <p class="module-param-editor__explanation">{{ t( "fastEditDescr" ) }}</p>
             <button
                 type="button"
                 class="confirm-button"
@@ -448,6 +448,7 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/forms";
+@use "@/styles/typography";
 
 $width: 450px;
 $height: 570px;
@@ -488,6 +489,10 @@ $height: 570px;
         border-radius: 0;
         width: 100%;
         @include mixins.verticalScrollOnMobile();
+    }
+
+    &__explanation {
+        @include typography.bodyText();
     }
 
     .divider {

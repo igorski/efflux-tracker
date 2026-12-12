@@ -12,6 +12,10 @@
     margin: variables.$spacing-small 0;
 }
 
+label {
+    @include typography.toolFont();
+}
+
 input {
     background-color: colors.$color-form-background;
     color: #bfbfbf;

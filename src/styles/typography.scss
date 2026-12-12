@@ -18,6 +18,15 @@
     font-weight: normal;
 }
 
+@mixin bodyText() {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
 @mixin smallText() {
     font-size: 85%;
     padding: variables.$spacing-medium;

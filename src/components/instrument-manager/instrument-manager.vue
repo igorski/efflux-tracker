@@ -1,7 +1,7 @@
 /**
 * The MIT License (MIT)
 *
-* Igor Zinken 2021 - https://www.igorski.nl
+* Igor Zinken 2021-2026 - https://www.igorski.nl
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of
 * this software and associated documentation files (the 'Software'), to deal in
@@ -35,6 +35,7 @@
             <li
                 v-for="instrument in mappedInstruments"
                 :key="instrument.presetName"
+                class="instrument-list__entry"
             >
                 <span class="title">{{ instrument.presetName }}</span>
                 <span class="size">{{ instrument.size }}</span>
@@ -218,13 +219,13 @@ $headerFooterHeight: 104px;
     width: 100%;
     overflow-y: auto;
 
-    li {
-        @include typography.titleFont();
+    &__entry {
+        @include typography.bodyText();
         @include mixins.boxSize();
         display: flex;
         align-items: center;
         width: 100%;
-        padding: variables.$spacing-small variables.$spacing-large;
+        padding: #{variables.$spacing-small - variables.$spacing-xxsmall} variables.$spacing-large;
         background-color: colors.$color-pattern-even;
 
         .title, .size, .action-button {
@@ -243,7 +244,7 @@ $headerFooterHeight: 104px;
         }
 
         .action-button {
-            width: #{variables.$spacing-large + variables.$spacing-xsmall};
+            width: variables.$spacing-large;
             @include mixins.ghostButton();
 
             &:hover {

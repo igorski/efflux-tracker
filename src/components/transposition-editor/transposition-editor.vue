@@ -35,7 +35,7 @@
             >x</button>
         </div>
         <hr class="divider" />
-        <p>{{ t( "semitonesExpl", { semitones: 24 }) }}</p>
+        <p class="transposition-window__explanation">{{ t( "semitonesExpl", { semitones: 24 }) }}</p>
         <fieldset>
             <div class="wrapper input">
                 <label>{{ t( "semitones" ) }}</label>
@@ -161,6 +161,7 @@ export default {
 @use "@/styles/_mixins";
 @use "@/styles/_variables";
 @use "@/styles/forms";
+@use "@/styles/typography";
 
 $width: 450px;
 $height: 390px;
@@ -202,6 +203,10 @@ $height: 390px;
         h2 {
             padding-left: 0;
         }
+    }
+
+    &__explanation {
+        @include typography.bodyText();
     }
 
     .wrapper.input {

@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -32,26 +32,28 @@
             <ul class="transport-controls__buttons">
                 <li>
                     <button
-                        id="playBTN"
                         type="button"
                         :title="t( isPlaying ? 'stop' : 'play' )"
-                        :class="[ isPlaying ? 'icon-stop' : 'icon-play' ]"
+                        class="transport-icon-button play-button"
+                        :class="{ active: isPlaying }"
                         @click="setPlaying( !isPlaying )"
-                    ></button>
+                    >
+                        <img v-if="isPlaying" src="@/assets/icons/icon-stop.svg" />
+                        <img v-else src="@/assets/icons/icon-play.svg" />
+                    </button>
                 </li>
                 <li v-if="!jamMode">
                     <button
-                         id="loopBTN"
-                         type="button"
-                         :title="t('loop')"
-                         class="icon-loop"
-                         :class="{ active: isLooping }"
-                         @click="setLooping( !isLooping )"
-                     ></button>
+                        type="button"
+                        :title="t('loop')"
+                        class="transport-icon-button loop-button"
+                        :class="{ active: isLooping }"
+                        @click="setLooping( !isLooping )"
+                    ><img src="@/assets/icons/icon-loop.svg" /></button>
                 </li>
                 <li>
                     <button
-                        id="recordBTN"
+                        class="record-button"
                         type="button"
                         :title="t('recordInput')"
                         @click="setRecording( !isRecording )"
@@ -61,18 +63,18 @@
                     <button
                         type="button"
                         :title="t('metronome')"
-                        class="icon-metronome"
+                        class="transport-icon-button"
                         :class="{ active: isMetronomeEnabled }"
                         @click="setMetronomeEnabled( !isMetronomeEnabled )"
-                    ></button>
+                    ><img src="@/assets/icons/icon-metronome.svg" /></button>
                 </li>
                 <li v-if="!jamMode">
                     <button
                         type="button"
-                        class="icon-settings"
+                        class="transport-icon-button icon-settings"
                         :title="t('settings')"
                         @click="handleSettingsToggle()"
-                    ></button>
+                    ><img src="@/assets/icons/icon-settings.svg" /></button>
                 </li>
                 <li class="section-divider"><!-- x --></li>
                 <template v-if="!jamMode">
@@ -342,19 +344,6 @@ export default {
 @use "@/styles/transporter";
 @use "@/styles/typography";
 
-/* generated font for all transporter icons */
-
-@font-face {
-    font-family: "transporter";
-    src: url("../../assets/fonts/transporter.eot");
-    src: url("../../assets/fonts/transporter.eot#iefix") format("embedded-opentype"),
-    url("../../assets/fonts/transporter.woff") format("woff"),
-    url("../../assets/fonts/transporter.ttf") format("truetype"),
-    url("../../assets/fonts/transporter.svg#transporter") format("svg");
-    font-weight: normal;
-    font-style: normal;
-}
-
 .transport-section {
     background-color: colors.$color-editor-background;
 }
@@ -378,23 +367,23 @@ export default {
     &__buttons,
     &__tempo {
         @include mixins.list();
-        padding-left: variables.$spacing-small * 2;
         display: flex;
         align-items: center;
+        padding-left: variables.$spacing-small; 
 
-        li {
-            display: inline;
-            margin: variables.$spacing-small 0;
-            padding: 0;
-            font-weight: bold;
+        @include mixins.large() {
+            padding-left: #{variables.$spacing-large - variables.$spacing-xsmall};
         }
     }
 
     &__buttons {
         li {
+            height: transporter.$buttonSize;
+
             /* measure indicator */
             &.current-pattern {
                 display: inline-block;
+                height: variables.$spacing-large;
                 padding: 0;
                 color: #FFF;
 
@@ -422,13 +411,13 @@ export default {
 
         button {
             @include transporter.sequencerButtons();
-
-            &#loopBTN:before {
-                margin-left: variables.$spacing-xxsmall;
+            
+            &.loop-button {
+                margin: 0 variables.$spacing-xsmall;
             }
 
-            &#recordBTN {
-                padding-left: variables.$spacing-xsmall;
+            &.record-button {
+                margin: variables.$spacing-xxsmall variables.$spacing-xxsmall 0 variables.$spacing-xsmall;
             }
 
             /* pattern jump buttons */
@@ -447,10 +436,6 @@ export default {
 
             &.icon-settings {
                 display: none; /* mobile only (see below) */
-                padding: 0 variables.$spacing-small;
-                &:before {
-                    margin-left: -( variables.$spacing-small );
-                }
             }
 
             &.enabled {
@@ -465,20 +450,22 @@ export default {
         padding: 0;
     
         label {
-            margin-right: variables.$spacing-small;
+            margin-right: variables.$spacing-xsmall;
             display: inline-block;
+            vertical-align: middle;
             @include typography.toolFont();
         }
 
         input {
             display: inline-block;
-            margin: 0 variables.$spacing-small 0 0;
+            margin: 0 variables.$spacing-xsmall 0 0;
             vertical-align: middle;
         }
 
         .value {
             display: inline-block;
             @include typography.toolFont();
+            vertical-align: middle;
             cursor: pointer;
         }
     }
@@ -536,6 +523,7 @@ export default {
 
         &__buttons button.icon-settings {
             display: inline;
+            margin-right: variables.$spacing-small;
         }
 
         &.jam-mode .transport-controls__tempo {

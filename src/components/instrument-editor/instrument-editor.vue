@@ -66,7 +66,7 @@
         <div class="instrument-modules">
             <!-- oscillator editor -->
             <ul class="oscillator-tabs tab-list">
-                <li v-for="(oscillator, idx) in oscillatorAmount"
+                <li v-for="(_oscillator, idx) in oscillatorAmount"
                     :key="`oscillator_${idx}`"
                     :class="{ active: selectedOscillatorIndex === idx }"
                     @click="setSelectedOscillatorIndex( idx )"
@@ -446,7 +446,7 @@ export default {
         display: inline-flex;
         flex-direction: column;
         vertical-align: top;
-        width: calc(100% - 550px);
+        width: calc(100% - variables.$oscillator-editor-width);
 
         @include mixins.minWidthFallback( variables.$ideal-instrument-editor-width ) {
             @include mixins.boxSize();

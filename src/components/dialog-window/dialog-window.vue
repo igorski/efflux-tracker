@@ -25,8 +25,8 @@
         class="dialog-window"
         :class="{ 'has-actions' : !hideActions }"
     >
-        <h3>{{ title }}</h3>
-        <p>{{ message }}</p>
+        <h3 class="dialog-window__title">{{ title }}</h3>
+        <p class="dialog-window__message">{{ message }}</p>
         <div
             v-if="!hideActions"
             class="actions"
@@ -148,7 +148,12 @@ export default {
     border-radius: variables.$spacing-small;
     box-shadow: 0 0 25px rgba(0,0,0,.5);
 
-    h3 {
+    &__message {
+        @include typography.bodyText();
+        padding-bottom: variables.$spacing-small;
+    }
+
+    &__title {
         @include typography.toolFont();
         margin: variables.$spacing-medium 0;
         color: #FFF;

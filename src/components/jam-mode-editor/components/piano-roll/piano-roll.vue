@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2023 - https://www.igorski.nl
+ * Igor Zinken 2023-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -25,14 +25,17 @@
         <section class="header">
             <div class="header__controls">
                 <button
-                    id="playBTN"
                     type="button"
+                    class="transport-icon-button play-button"
                     :title="t( isPlaying ? 'stop' : 'play' )"
                     :class="[ isPlaying ? 'icon-stop' : 'icon-play' ]"
                     @click="setPlaying( !isPlaying )"
-                ></button>
+                >
+                    <img v-if="isPlaying" src="@/assets/icons/icon-stop.svg" />
+                    <img v-else src="@/assets/icons/icon-play.svg" />
+                </button>
                 <button
-                    id="recordBTN"
+                    class="record-button"
                     type="button"
                     :title="t('recordInput')"
                     @click="setRecording( !isRecording )"
@@ -141,7 +144,7 @@ import Config from "@/config";
 import ManualURLs from "@/definitions/manual-urls";
 import AutomationLane from "./components/automation-lane/automation-lane.vue";
 import PianoRollRow, { type SerializedRowEvent } from "./components/piano-roll-row/piano-roll-row.vue";
-import { invalidateCache, nonExistentOrAutomationOnly } from "@/model/actions/event-actions";
+import { invalidateCache, getJamEventLength } from "@/model/actions/event-actions";
 import moveEvent from "@/model/actions/event-move";
 import resizeEvent from "@/model/actions/event-resize";
 import clearChannelAutomation from "@/model/actions/channel-param-clear";
@@ -234,13 +237,7 @@ export default {
                     continue;
                 }
                 const key = `${event.note}${event.octave}`;
-                let length = 1;
-                for ( let j = i + 1; j < l; ++j ) {
-                    if ( !nonExistentOrAutomationOnly( this.patternEvents[ j ] )) {
-                        break;
-                    }
-                    ++length;
-                }
+                const length = getJamEventLength( patternEvents, i );
                 if ( !output[ key ]) {
                     output[ key ] = [];
                 }
@@ -490,7 +487,7 @@ $ideal-width-piano-roll: 840px;
             button {
                 @include transporter.sequencerButtons();
 
-                &#recordBTN {
+                &.record-button {
                     padding: 0 0 0 variables.$spacing-xsmall;
 
                     @include mixins.mobile() {
