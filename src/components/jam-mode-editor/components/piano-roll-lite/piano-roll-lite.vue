@@ -58,8 +58,8 @@
 import { type ComposerTranslation, useI18n } from "vue-i18n";
 import { mapState, mapGetters, mapMutations } from "vuex";
 import ModalWindows from "@/definitions/modal-windows";
-import { nonExistentOrAutomationOnly } from "@/model/actions/event-actions";
-import { ACTION_NOTE_ON } from "@/model/types/audio-event";
+import { getJamEventLength } from "@/model/actions/event-actions";
+import { ACTION_NOTE_OFF } from "@/model/types/audio-event";
 import { type Pattern } from "@/model/types/pattern";
 import Pitch from "@/services/audio/pitch";
 import { getMeasureDurationInSeconds } from "@/utils/audio-math";
@@ -106,7 +106,11 @@ export default {
             "isPlaying",
         ]),
         pattern(): Pattern {
-            return this.channel.patterns[ this.patternIndex ];
+            const pattern = this.channel.patterns[ this.patternIndex ];
+            if ( pattern.at( -1 )?.action === ACTION_NOTE_OFF ) {
+                return pattern.slice( 0, -1 ); // last non-visible event can be dropped
+            }
+            return pattern;
         },
         eventList(): EventEntry[] {
             const sorted = this.pattern.filter( Boolean ).sort(( a, b ) => {
@@ -128,8 +132,6 @@ export default {
             if ( sorted.length === 0 ) {
                 return [];
             }
-
-            const patternLength = this.pattern.length;
             return this.pattern.map(( event, index ) => {
                 let nextIndex = this.pattern.findIndex(( event, compareIndex ) => {
                     return compareIndex > index && !!event;
@@ -137,16 +139,7 @@ export default {
                 if ( nextIndex === -1 ) {
                     nextIndex = this.pattern.length - 1;
                 }
-                let length = 1;
-                // @todo this can be reused, like piano-roll#rowEvents !
-                if ( event?.action === ACTION_NOTE_ON ) {
-                    for ( let j = index + 1; j < patternLength; ++j ) {
-                        if ( !nonExistentOrAutomationOnly( this.pattern[ j ] )) {
-                            break;
-                        }
-                        ++length;
-                    }
-                }
+                const length = getJamEventLength( this.pattern, index );
                 return {
                     note: event?.note,
                     octave: event?.octave,

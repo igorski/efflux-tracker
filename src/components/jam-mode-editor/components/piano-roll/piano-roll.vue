@@ -144,7 +144,7 @@ import Config from "@/config";
 import ManualURLs from "@/definitions/manual-urls";
 import AutomationLane from "./components/automation-lane/automation-lane.vue";
 import PianoRollRow, { type SerializedRowEvent } from "./components/piano-roll-row/piano-roll-row.vue";
-import { invalidateCache, nonExistentOrAutomationOnly } from "@/model/actions/event-actions";
+import { invalidateCache, getJamEventLength } from "@/model/actions/event-actions";
 import moveEvent from "@/model/actions/event-move";
 import resizeEvent from "@/model/actions/event-resize";
 import clearChannelAutomation from "@/model/actions/channel-param-clear";
@@ -237,13 +237,7 @@ export default {
                     continue;
                 }
                 const key = `${event.note}${event.octave}`;
-                let length = 1;
-                for ( let j = i + 1; j < l; ++j ) {
-                    if ( !nonExistentOrAutomationOnly( this.patternEvents[ j ] )) {
-                        break;
-                    }
-                    ++length;
-                }
+                const length = getJamEventLength( patternEvents, i );
                 if ( !output[ key ]) {
                     output[ key ] = [];
                 }

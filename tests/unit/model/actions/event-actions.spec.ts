@@ -2,7 +2,7 @@ import { describe, vi, it, expect, beforeEach, afterEach } from "vitest";
 import { PITCH_UP } from "@/definitions/automatable-parameters";
 import {
     createNoteOffEvent, insertEvent, invalidateCache, nonExistentOrAutomationOnly,
-    moveEventToNextSlotIfFree, insertNoteOff,
+    getJamEventLength, moveEventToNextSlotIfFree, insertNoteOff,
 } from "@/model/actions/event-actions";
 import EventFactory from "@/model/factories/event-factory";
 import PatternFactory from "@/model/factories/pattern-factory";
@@ -109,6 +109,33 @@ describe( "Event actions", () => {
             event.mp = { ...MODULE_PARAM };
 
             expect( nonExistentOrAutomationOnly( event )).toBe( false );
+        });
+    });
+
+    describe( "when getting the length (in steps) for a jam songs pattern event", () => {
+        const pattern = [
+            EventFactory.create( 0, "C", 3, ACTION_NOTE_ON ),
+            EventFactory.create( 0, "D", 3, ACTION_NOTE_ON ),
+            0,
+            EventFactory.create( 0, "", 0, ACTION_AUTO_ONLY, { ...MODULE_PARAM }),
+            0,
+            EventFactory.create( 0, "E", 3, ACTION_NOTE_ON ),
+        ];
+
+        it( "should report a single step for a note on event followed by another note on event", () => {
+            expect( getJamEventLength( pattern, 0 )).toEqual( 1 );
+        });
+
+        it( "should report a single step for an automation event preceding a note on event", () => {
+            expect( getJamEventLength( pattern, 3 )).toEqual( 1 );
+        });
+
+        it( "should report a single step for an empty slot", () => {
+            expect( getJamEventLength( pattern, 2 )).toEqual( 1 );
+        });
+
+        it( "should report four steps for a note on event followed by another note on event after empty or automation events", () => {
+            expect( getJamEventLength( pattern, 1 )).toEqual( 4 );
         });
     });
 
