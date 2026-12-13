@@ -37,7 +37,7 @@
 }
 
 .application-editor {
-    @include mixins.flex();
+    display: flex;
     position: absolute;
     top: 134px; /* menu + pattern editor */
     bottom: variables.$footer-height;

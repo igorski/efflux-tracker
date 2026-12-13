@@ -102,7 +102,7 @@ $height: 270px;
 .pattern-to-order-conversion-window {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    padding: variables.$spacing-small variables.$spacing-large;
+    padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
 
     .divider {
         width: calc(100% + #{variables.$spacing-large * 2});
@@ -115,12 +115,9 @@ $height: 270px;
     }
 
     @include mixins.componentIdeal( $width, $height ) {
+        @include mixins.centeredOverlay();
         width: $width;
-        height: $height;
-        top: 50%;
-        left: 50%;
-        margin-left: math.div( -$width, 2 );
-        margin-top: math.div( -$height, 2 );
+        height: fit-content;
     }
 
     @include mixins.componentFallback( $width, $height ) {

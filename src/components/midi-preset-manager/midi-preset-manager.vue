@@ -198,12 +198,10 @@ $headerFooterHeight: 104px;
     }
 
     @include mixins.componentIdeal( $width, $height ) {
+        @include mixins.centeredOverlay();
         width: $width;
-        height: $height;
-        top: 50%;
-        left: 50%;
-        margin-left: math.div( -$width, 2 );
-        margin-top: math.div( -$height, 2 );
+        height: fit-content;
+        padding-bottom: variables.$spacing-medium;
 
         .midi-preset-list {
             height: calc(#{$height - $headerFooterHeight});

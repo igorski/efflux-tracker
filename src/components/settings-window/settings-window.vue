@@ -313,12 +313,9 @@ $height: 575px;
     }
 
     @include mixins.componentIdeal( $width, $height ) {
+        @include mixins.centeredOverlay();
         width: $width;
-        height: $height;
-        top: 50%;
-        left: 50%;
-        margin-left: math.div( -$width, 2 );
-        margin-top: math.div( -$height, 2 );
+        height: fit-content;
 
         .pane {
             display: inline-block;

@@ -221,7 +221,7 @@ $headerFooterHeightNoExpl: 102px;
     @include mixins.noSelect();
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 0;
+    padding: 0 0 variables.$spacing-medium;
 
     .header,
     .footer {
@@ -246,19 +246,16 @@ $headerFooterHeightNoExpl: 102px;
 
     &__explanation-text {
         @include typography.bodyText();
-        padding: variables.$spacing-medium 0 0;
         @include mixins.boxSize();
+        padding: variables.$spacing-medium 0 0;
         width: 90%;
     }
 
     @include mixins.componentIdeal( $songBrowserWidth, $songBrowserHeight ) {
+        @include mixins.centeredOverlay();
         width: $songBrowserWidth;
-        height: $songBrowserHeight;
-        top: 50%;
-        left: 50%;
-        margin-left: math.div( -$songBrowserWidth, 2 );
-        margin-top: math.div( -$songBrowserHeight, 2 );
-
+        height: fit-content;
+        
         .song-list {
             height: calc(#{$songBrowserHeight - $headerFooterHeight});
         }

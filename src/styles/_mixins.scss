@@ -80,7 +80,7 @@
 
 /* 2. UX utilities */
 
-@mixin noSelect {
+@mixin noSelect() {
   -webkit-touch-callout: none;
     -webkit-user-select: none;
      -khtml-user-select: none;
@@ -89,30 +89,20 @@
             user-select: none;
 }
 
-@mixin noEvents {
+@mixin noEvents() {
     pointer-events: none;
 }
 
-@mixin boxSize {
+@mixin boxSize() {
   -webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
      -moz-box-sizing: border-box; /* Firefox, other Gecko */
           box-sizing: border-box;
 }
 
-@mixin truncate {
+@mixin truncate() {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-@mixin flex {
-    display: -webkit-flex;
-    display: flex;
-}
-
-@mixin inlineFlex {
-    display: -webkit-inline-flex;
-    display: inline-flex;
 }
 
 @mixin animate( $property: all, $delay: .5s ) {
@@ -127,13 +117,13 @@
 
 /* 3. base UI components */
 
-@mixin list {
+@mixin list() {
     list-style-type: none;
     margin: 0;
     padding: 0;
 }
 
-@mixin button {
+@mixin button() {
     cursor: pointer;
     display: inline-block;
     -webkit-appearance: none;
@@ -161,7 +151,7 @@
     }
 }
 
-@mixin menuButton {
+@mixin menuButton() {
     @include typography.titleFont();
     cursor: pointer;
     background: none;
@@ -195,12 +185,11 @@
     }
 }
 
-
 .button {
     @include button();
 }
 
-@mixin ghostButton {
+@mixin ghostButton() {
     cursor: pointer;
     background: transparent;
     border: none;
@@ -221,7 +210,7 @@
     }
 }
 
-@mixin editorComponent {
+@mixin editorComponent() {
     padding: variables.$spacing-small;
     background-color: colors.$editor-background;
     border: 3px solid #28292d;
@@ -245,7 +234,7 @@
     }
 }
 
-@mixin overlay {
+@mixin overlay() {
     // mobile first, override in custom inheriting classes
     // what the desktop / tablet views should look like
     position: fixed;
@@ -287,4 +276,13 @@
             background-color: colors.$swatch-1;
         }
     }
+}
+
+@mixin centeredOverlay() {
+    left: 50%;
+    top: 50%;
+    -ms-transform: translate(-50%,-50%);
+    -moz-transform:translate(-50%,-50%);
+    -webkit-transform: translate(-50%,-50%);
+    transform: translate(-50%,-50%);
 }

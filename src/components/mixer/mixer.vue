@@ -96,7 +96,7 @@ $ideal-mixer-height: 460px;
 .mixer {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    height: auto;
+    padding-bottom: variables.$spacing-medium;
 
     .divider {
         margin-bottom: 0;
@@ -107,12 +107,9 @@ $ideal-mixer-height: 460px;
     }
 
     @include mixins.componentIdeal( $ideal-mixer-width, $ideal-mixer-height ) {
-        top: 50%;
-        left: 50%;
+        @include mixins.centeredOverlay();
         width: $ideal-mixer-width;
-        height: $ideal-mixer-height;
-        margin-left: math.div( -$ideal-mixer-width, 2 );
-        margin-top: math.div( -$ideal-mixer-height, 2 );
+        height: fit-content;
     }
 
     @include mixins.componentFallback( $ideal-mixer-width, $ideal-mixer-height ) {

@@ -495,7 +495,7 @@ $stepHeight: 32px;
 }
 
 .pattern-track-list {
-    @include mixins.inlineFlex();
+    display: inline-flex;
     background-color: colors.$editor-background;
 
     .wrapper {

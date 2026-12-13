@@ -298,16 +298,15 @@ export default {
     @include mixins.overlay();
     @include mixins.noSelect();
     @include mixins.boxSize();
+    padding-bottom: variables.$spacing-large;
 
     $width: 300px;
     $height: 325px;
 
     @include mixins.componentIdeal( $width, $height ) {
+        @include mixins.centeredOverlay();
         width: $width;
-        height: $height;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        height: fit-content;
     }
 
     @include mixins.componentFallback( $width, $height ) {

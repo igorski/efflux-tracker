@@ -222,11 +222,9 @@ $width: 450px;
     }
 
     @include mixins.minWidth( $width ) {
+        @include mixins.centeredOverlay();
         width: $width;
-        height: auto;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
+        height: fit-content;
     }
 
     @include mixins.minWidthFallback( $width ) {

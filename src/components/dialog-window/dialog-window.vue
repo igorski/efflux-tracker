@@ -132,18 +132,11 @@ export default {
 .dialog-window {
     @include mixins.editorComponent();
     @include mixins.overlay();
+    @include mixins.centeredOverlay();
     @include mixins.noSelect();
     @include mixins.boxSize();
-
     width: auto;
     height: auto;
-    left: 50%;
-    top: 50%;
-    -ms-transform: translate(-50%,-50%);
-    -moz-transform:translate(-50%,-50%);
-    -webkit-transform: translate(-50%,-50%);
-    transform: translate(-50%,-50%);
-
     padding: variables.$spacing-small variables.$spacing-large;
     border-radius: variables.$spacing-small;
     box-shadow: 0 0 25px rgba(0,0,0,.5);

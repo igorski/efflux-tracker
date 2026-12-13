@@ -150,7 +150,7 @@ export default {
 @use "@/styles/_variables";
 
 #editorActions {
-    @include mixins.inlineFlex();
+    display: inline-flex;
     background-color: #000;
     vertical-align: top;
     position: relative;

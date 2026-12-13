@@ -369,7 +369,7 @@ export default {
         @include mixins.list();
         display: flex;
         align-items: center;
-        padding-left: variables.$spacing-small; 
+        gap: variables.$spacing-xxsmall;
 
         @include mixins.large() {
             padding-left: #{variables.$spacing-large - variables.$spacing-xsmall};
@@ -521,9 +521,21 @@ export default {
             display: none;
         }
 
-        &__buttons button.icon-settings {
-            display: inline;
-            margin-right: variables.$spacing-small;
+        &__buttons {
+            padding-left: variables.$spacing-small;
+            
+            li {
+                margin-left: variables.$spacing-xsmall;
+
+                &:first-of-type {
+                    margin-left: 0;
+                }
+            }
+
+            button.icon-settings {
+                display: inline;
+                margin-right: variables.$spacing-small;
+            }
         }
 
         &.jam-mode .transport-controls__tempo {
@@ -535,10 +547,11 @@ export default {
         display: flex;
         flex-direction: column;
         align-items: normal;
+        padding-top: #{variables.$spacing-small};
 
         .transport-controls__tempo {
             display: inline-block;
-            margin: 0 variables.$spacing-small variables.$spacing-small;
+            margin: variables.$spacing-small 0 variables.$spacing-small;
             padding: 0 0 0 variables.$spacing-small;
         }
 

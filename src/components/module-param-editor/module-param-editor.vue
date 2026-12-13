@@ -457,7 +457,7 @@ $height: 570px;
     @include mixins.editorComponent();
     @include mixins.overlay();
     @include mixins.noSelect();
-    padding: variables.$spacing-small variables.$spacing-large;
+    padding: variables.$spacing-small variables.$spacing-large 0;
     border-radius: variables.$spacing-small;
     box-shadow: 0 0 25px rgba(0,0,0,.5);
 
@@ -473,12 +473,9 @@ $height: 570px;
     }
 
     @include mixins.componentIdeal( $width, $height ) {
-        top: 50%;
-        left: 50%;
+        @include mixins.centeredOverlay();
         width: $width;
-        height: $height;
-        margin-left: math.div( -$width, 2 );
-        margin-top: math.div( -$height, 2 );
+        height: fit-content;
 
         .wrapper.range input {
             width: 55%;
@@ -514,8 +511,8 @@ $height: 570px;
         position: relative;
 
         ul {
+            display: flex;
             @include mixins.list();
-            @include mixins.flex();
         }
 
         li {
