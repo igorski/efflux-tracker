@@ -161,7 +161,7 @@ export default {
 
 $width: 750px;
 $height: 500px;
-$headerFooterHeight: 104px;
+$headerFooterHeight: 98px;
 
 .instrument-manager {
     @include mixins.editorComponent();
@@ -190,7 +190,7 @@ $headerFooterHeight: 104px;
         @include mixins.centeredOverlay();
         width: $width;
         height: fit-content;
-        padding-bottom: variables.$spacing-medium;
+        padding-bottom: variables.$spacing-small;
 
         .instrument-list {
             height: calc(#{$height - $headerFooterHeight});

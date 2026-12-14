@@ -231,7 +231,7 @@ $height: 450px;
     @include mixins.componentIdeal( $width, $height ) {
         display: flex;
         justify-content: space-between;
-        align-items: center;
+        align-items: baseline;
     }
 
     @include mixins.componentFallback( $width, $height ) {

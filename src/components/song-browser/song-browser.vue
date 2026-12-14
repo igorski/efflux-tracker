@@ -221,7 +221,7 @@ $headerFooterHeightNoExpl: 102px;
     @include mixins.noSelect();
     overflow-x: hidden;
     overflow-y: auto;
-    padding: 0 0 variables.$spacing-medium;
+    padding: 0;
 
     .header,
     .footer {
@@ -255,6 +255,7 @@ $headerFooterHeightNoExpl: 102px;
         @include mixins.centeredOverlay();
         width: $songBrowserWidth;
         height: fit-content;
+        padding-bottom: variables.$spacing-medium;
         
         .song-list {
             height: calc(#{$songBrowserHeight - $headerFooterHeight});

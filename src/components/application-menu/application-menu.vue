@@ -35,10 +35,10 @@
         <h1 class="menu__title">{{ t( "title" ) }}</h1>
         <section class="inline">
             <ul class="menu-list">
-                <li>
+                <li class="menu-list__item">
                     <a class="menu-list__title" @click.prevent="">{{ t( "file" ) }}</a>
                     <ul class="menu-list__submenu">
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -48,7 +48,7 @@
                         </li>
                         <!-- note the use of data-attributes to expose these links for external -->
                         <!-- applications to hook into their behaviour -->
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -56,7 +56,7 @@
                                 data-page-song-load
                             >{{ t( "open" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 v-if="!dropboxLoaded"
                                 type="button"
@@ -70,7 +70,7 @@
                                 as-menu-button
                             />
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -78,7 +78,7 @@
                                 data-event-song-save-clicked
                             >{{ t( "save" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -86,7 +86,7 @@
                                 data-event-song-save-as-clicked
                             >{{ t( "saveAs" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -94,7 +94,7 @@
                                 data-event-song-export-clicked
                             >{{ t( "exportProject" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -102,7 +102,7 @@
                                 data-event-json-export-clicked
                             >{{ t( "exportJSON" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -112,10 +112,10 @@
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li class="menu-list__item">
                     <a class="menu-list__title" @click.prevent="">{{ t( "edit" ) }}</a>
                     <ul class="menu-list__submenu">
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -123,7 +123,10 @@
                                 data-event-transpose-clicked
                             >{{ t( "transposePitch" ) }}</button>
                         </li>
-                        <li v-if="!jamMode">
+                        <li
+                            v-if="!jamMode"
+                            class="menu-list__item"
+                        >
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -131,10 +134,10 @@
                                 data-event-chord-insert-clicked
                             >{{ t( "insertChord" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__divider">
                             <hr class="divider" />
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -144,10 +147,10 @@
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li class="menu-list__item">
                     <a class="menu-list__title" @click.prevent="">{{ t( "instruments" ) }}</a>
                     <ul class="menu-list__submenu">
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -155,7 +158,7 @@
                                 data-page-instrument-editor
                             >{{ t( "instrumentEditor" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -163,7 +166,7 @@
                                 data-page-instrument-browser
                             >{{ t( "managePresets" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -171,7 +174,7 @@
                                 data-page-sample-editor
                             >{{ t( "sampleEditor" ) }}</button>
                         </li>
-                        <li>
+                        <li class="menu-list__item">
                             <button
                                 type="button"
                                 class="menu-list__button"
@@ -181,7 +184,7 @@
                         </li>
                     </ul>
                 </li>
-                <li>
+                <li class="menu-list__item">
                     <button
                         type="button"
                         class="menu-list__button"
@@ -189,7 +192,7 @@
                         data-page-settings
                     >{{ t( "settings" ) }}</button>
                 </li>
-                <li>
+                <li class="menu-list__item">
                     <button
                         type="button"
                         class="menu-list__button"
@@ -197,7 +200,7 @@
                         data-event-record-clicked
                     >{{ recordingButtonText }}</button>
                 </li>
-                <li>
+                <li class="menu-list__item">
                     <button
                         type="button"
                         class="menu-list__button"
@@ -206,7 +209,10 @@
                     >{{ t( "helpTutorials" ) }}</button>
                 </li>
                 <!-- fullscreen button -->
-                <li v-if="hasFullscreen" class="fullscreen-button">
+                <li
+                    v-if="hasFullscreen"
+                    class="menu-list__item fullscreen-button"
+                >
                     <button
                         ref="fullscreenBtn"
                         type="button"
@@ -471,7 +477,7 @@ h1 {
     @include mixins.boxSize();
     font-size: 95%;
 
-    li {
+    &__item {
         display: inline-block;
         padding: 0 variables.$spacing-medium 0 0;
         margin: 0;
@@ -536,7 +542,7 @@ h1 {
         }
     }
 
-    .menu-list li {
+    .menu-list .menu-list__item {
         &:hover, &:focus {
             a {
                 color: colors.$swatch-1;
@@ -556,7 +562,7 @@ h1 {
             @include mixins.boxSize;
         }
     }
-    .menu-list__submenu li {
+    .menu-list__submenu .menu-list__item {
         display: block;
         padding: variables.$spacing-xsmall variables.$spacing-medium;
     }
@@ -609,7 +615,7 @@ h1 {
 
             padding: 0;
 
-            li {
+            .menu-list__item {
                 display: block;
                 width: 100%;
 
@@ -624,11 +630,11 @@ h1 {
                 display: none;
             }
 
-            li {
-                padding: variables.$spacing-small variables.$spacing-large;
+            .menu-list__item {
+                padding: variables.$spacing-xsmall variables.$spacing-large;
 
-                .menu-list__submenu li {
-                    padding: variables.$spacing-small 0;
+                .menu-list__submenu .menu-list__item {
+                    padding: variables.$spacing-xsmall 0;
                 }
 
                 a {
@@ -664,8 +670,14 @@ h1 {
             display: none;
 
             &__title {
+                @include typography.toolFont();
+                font-size: 1.2em;
                 margin: 0;
-                padding: 0;
+                padding: variables.$spacing-small 0 0 !important;
+            }
+
+            &__button {
+                color: colors.$background;
             }
 
             ul {
