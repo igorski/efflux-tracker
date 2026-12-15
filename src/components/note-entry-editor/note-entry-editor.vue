@@ -39,6 +39,7 @@
                     :class="{
                         'sharp'  : noteData.sharp,
                         'active' : displayAsActive( noteData ),
+                        'higher' : noteData.octave > octave,
                     }"
                     @pointerdown="keyDown( noteData, $event )"
                     @pointerup="keyUp( noteData, $event )"
@@ -465,6 +466,7 @@ $largeWidth: 700px;
                 width: 11.111%;
                 margin-left: -7%;
             }
+            &-higher,
             &-name {
                 display: none;
             }
