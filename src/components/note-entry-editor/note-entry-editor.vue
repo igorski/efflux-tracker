@@ -467,7 +467,7 @@ $largeWidth: 700px;
                 margin-left: -7%;
             }
             &--higher,
-            &--name {
+            &-name {
                 display: none;
             }
         }
