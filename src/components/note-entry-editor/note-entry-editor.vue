@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -39,12 +39,11 @@
                     :class="{
                         'sharp'  : noteData.sharp,
                         'active' : displayAsActive( noteData ),
-                        'higher' : noteData.higher
                     }"
                     @pointerdown="keyDown( noteData, $event )"
                     @pointerup="keyUp( noteData, $event )"
                     @pointerleave="keyUp( noteData, $event, false )"
-                    @pointerenter="isKeyDown && keyDown( noteData, $event )"
+                    @pointerenter="hasKeysDown && keyDown( noteData, $event )"
                     @touchstart="keyDown( noteData, $event )"
                     @touchend="keyUp( noteData, $event )"
                     @touchcancel="keyUp( noteData, $event )"
@@ -87,17 +86,16 @@ import { type EffluxAudioEvent } from "@/model/types/audio-event";
 import { type EffluxChannel } from "@/model/types/channel";
 import EventValidator from "@/model/validators/event-validator";
 import FormListItem from "@/components/forms/form-list-item.vue";
-import Pitch from "@/services/audio/pitch";
+import Pitch, { type PartialPitch, pitchToUniqueId } from "@/services/audio/pitch";
 import NoteInputHandler from "@/services/keyboard/note-input-handler";
 import InstrumentUtil from "@/utils/instrument-util";
 import messages from "./messages.json";
 import { ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
 
-type MappedNoteData = {
-    name: string;
+type MappedNoteData = PartialPitch & {
+    id: string;
     sharp: boolean;
     key: string;
-    higher: boolean;
 };
 
 export default {
@@ -109,9 +107,9 @@ export default {
         largeView: false,
         instrument: 0,
         note: null,
-        isKeyDown: false,
-        playingNotes  : [], // notes where the playback was triggered by mouse/touch in this component
-        keyboardNotes : [], // notes where the playback was triggered externally using the keyboard
+        hasKeysDown: false, // whether one or more keys are held down
+        playingNotes  : [] as MappedNoteData[], // notes where the playback was triggered by mouse/touch in this component
+        keyboardNotes : [] as string[], // notes where the playback was triggered externally using the keyboard
     }),
     setup(): { t: ComposerTranslation } {
         const { t } = useI18n({ messages });
@@ -142,11 +140,15 @@ export default {
             // create a 1.5 octave scale
             return [ ...Pitch.OCTAVE_SCALE, ...Pitch.OCTAVE_SCALE.slice( 0, 5 )].map(( name, index ) => {
                 const isHigherOctave = index > 11;
+                const pitch = {
+                    note: name,
+                    octave : isHigherOctave ? this.octave + 1 : this.octave,
+                };
                 return {
-                    name,
-                    sharp  : name.includes( "#" ),
-                    key    : NoteInputHandler.keyForNote( name, isHigherOctave ),
-                    higher : isHigherOctave,
+                    ...pitch,
+                    id     : pitchToUniqueId( pitch ),
+                    sharp  : pitch.note.includes( "#" ),
+                    key    : NoteInputHandler.keyForNote( pitch.note, isHigherOctave ),
                 };
             });
         },
@@ -265,28 +267,26 @@ export default {
         },
         killAllNotes(): void {
             this.playingNotes.forEach( playingNote => {
-                InstrumentUtil.onKeyUp( playingNote, this.$store );
+                InstrumentUtil.onKeyUp( playingNote.id, playingNote, this.$store );
             });
             this.playingNotes.splice( 0 );
-            this.isKeyDown = false;
+            this.hasKeysDown = false;
         },
-        keyDown({ name, higher }: { name: string, higher: boolean }, event: PointerEvent ): void {
+        keyDown( noteData: MappedNoteData, event: PointerEvent ): void {
             event.preventDefault(); // prevents touchstart firing mousedown in succession
             event.pointerId && event.target.releasePointerCapture( event.pointerId );
-            const noteEvent = { note: name, octave: higher ? this.octave + 1 : this.octave };
-            InstrumentUtil.onKeyDown(
-                noteEvent, this.activeSong.instruments[ this.instrument ],
+            const playbackStarted = InstrumentUtil.onKeyDown(
+                noteData, this.activeSong.instruments[ this.instrument ],
                 this.$store, this.isRecording
             );
-            this.playingNotes.push( noteEvent );
-            this.isKeyDown = true;
+            if ( playbackStarted ) {
+                this.playingNotes.push( noteData );
+                this.hasKeysDown = true;
+            }
         },
-        keyUp({ name }: { name: string }, event: PointerEvent, unsetDownState = true ): void {
+        keyUp( noteData: MappedNoteData, event: PointerEvent, unsetDownState = true ): void {
             event.preventDefault();
-            // we find the event that is currently playing for this key by its note (and not
-            // by the current octave, as during sequencer playback the octave might have been
-            // adjusted to match the last played note in the pattern)
-            const noteEvent = this.playingNotes.find( noteEvent => noteEvent.note === name );
+            const noteEvent = this.playingNotes.find( note => note.id === noteData.id );
             if ( !noteEvent ) {
                 return;
             }
@@ -296,7 +296,7 @@ export default {
                 // we manage the down state separately from the amount of notes in
                 // the playingNotes list as we want to allow legato playing when
                 // moving from one key to the other
-                this.isKeyDown = this.playingNotes.length > 0;
+                this.hasKeysDown = this.playingNotes.length > 0;
             }
         },
         /**
@@ -305,7 +305,7 @@ export default {
          * playing notes in the keyboard UI.
          */
         handleKeyboardEntry( type: string, audioEvent: EffluxAudioEvent ): void {
-            const id = `${audioEvent.note}${audioEvent.octave}`;
+            const id = pitchToUniqueId( audioEvent );
             if ( type === "on" && !this.keyboardNotes.includes( id )) {
                 this.keyboardNotes.push( id );
             }
@@ -317,12 +317,12 @@ export default {
             }
         },
         displayAsActive( noteData: MappedNoteData ): boolean {
-            const octave = noteData.higher ? this.octave + 1 : this.octave;
-            const id = `${noteData.name}${octave}`;
-            if ( this.keyboardNotes.includes( id )) {
+            // 1. cheap check: whether notes are played by computer keyboard
+            if ( this.keyboardNotes.includes( noteData.id )) {
                 return true;
             }
-            return noteData.name === this.note && !noteData.higher;
+            // 2. whether notes are played by on-screen keyboard using touch/mouse pointer
+            return !!this.playingNotes.find(({ id }) => id === noteData.id );
         },
     }
 };
@@ -436,13 +436,13 @@ $largeWidth: 700px;
             @include typography.toolFont();
         }
 
+        &:hover {
+            background-color: #FFF;
+        }
+
         &.active {
             background-color: colors.$swatch-1;
             color: #000;
-        }
-
-        &:hover {
-            background-color: #FFF;
         }
 
         &:after {
@@ -465,7 +465,6 @@ $largeWidth: 700px;
                 width: 11.111%;
                 margin-left: -7%;
             }
-            &.higher,
             &-name {
                 display: none;
             }
@@ -478,6 +477,7 @@ $largeWidth: 700px;
     @include typography.toolFont();
     text-transform: uppercase;
     display: flex;
+    flex-wrap: wrap;
 
     li {
         border: 2px solid #666;
