@@ -22,8 +22,6 @@
  */
 import type { Store } from "vuex";
 import type { ModuleParamDef } from "@/definitions/automatable-parameters";
-import { noteOn, noteOff } from "@/services/audio-service";
-import type { PartialPitch } from "@/services/audio/pitch";
 import type { OptEventData } from "@/model/actions/event-add";
 import EventFactory from "@/model/factories/event-factory";
 import addEventParamAutomation from "@/model/actions/event-param-automation-add";
@@ -32,11 +30,13 @@ import { ACTION_AUTO_ONLY, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types
 import type { EventVoiceList } from "@/model/types/event-voice";
 import type { Instrument, InstrumentOscillator } from "@/model/types/instrument";
 import type { Sample } from "@/model/types/sample";
+import { noteOn, noteOff } from "@/services/audio-service";
+import { type OptDataProp } from "@/services/midi-service";
 import { getParamRange, applyParamChange } from "@/services/audio/param-controller";
+import { type PartialPitch, pitchToUniqueId } from "@/services/audio/pitch";
 import { isOscillatorNode, isAudioBufferSourceNode } from "@/services/audio/webaudio-helper";
-import type { OptDataProp } from "@/services/midi-service";
+import { type EffluxState } from "@/store";
 import EventUtil, { getPrevEvent } from "@/utils/event-util";
-import type { EffluxState } from "@/store";
 
 const RECORD_THRESHOLD = 50;
 
@@ -281,12 +281,6 @@ export default
         }
     }
 };
-
-/* private methods */
-
-function pitchToUniqueId( pitch: PartialPitch ): string {
-    return `${pitch.note}${pitch.octave}`;
-}
 
 function recordEventIntoSong( audioEvent: EffluxAudioEvent, store: Store<EffluxState>, markAsRecording: boolean ): void {
     const { state, getters, commit } = store;

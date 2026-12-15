@@ -1,7 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { Transpose } from "@/services/audio/pitch";
+import EventFactory from "@/model/factories/event-factory";
+import { pitchToUniqueId, Transpose } from "@/services/audio/pitch";
 
 describe( "Pitch", () => {
+    describe( "When generating a unique id for a pitch", () => {
+        it( "should concatenate the note name and octave of a PartialPitch object", () => {
+            expect( pitchToUniqueId({ note: "D#", octave: 7 })).toEqual( "D#7" );
+        });
+
+        it( "should concatenate the note name and octave of an AudioEvent object", () => {
+            const event = EventFactory.create( 0, "E", 5 );
+            expect( pitchToUniqueId( event )).toEqual( "E5" );
+        });
+    });
+
     describe( "When transposing a pitch", () => {
         it( "should be able to transpose up", () => {
             expect( Transpose( "C", 3, 3 )).toEqual({ note: "D#", octave: 3 });

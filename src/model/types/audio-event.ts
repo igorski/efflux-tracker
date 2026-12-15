@@ -21,6 +21,7 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 import type { ModuleParamDef } from "@/definitions/automatable-parameters";
+import type { PartialPitch } from "@/services/audio/pitch";
 
 /**
  * type definition for a single AudioEvent
@@ -41,11 +42,9 @@ import type { ModuleParamDef } from "@/definitions/automatable-parameters";
  *
  * @see EventFactory, EventValidator
  */
-export type EffluxAudioEvent = {
+export type EffluxAudioEvent = PartialPitch & {
     id?: number;
     instrument: number;
-    note: string;
-    octave: number;
     action: number;
     mp?: EffluxAudioEventModuleParams;
     // the following properties are set at runtime

@@ -29,6 +29,8 @@ export type PartialPitch = {
 
 export type Pitch = PartialPitch & { cents: number };
 
+export const pitchToUniqueId = ( pitch: PartialPitch ): string => `${pitch.note}${pitch.octave}`;
+
 /**
  * @param {string} aNote - musical note to return ( A, B, C, D, E, F, G with
  *               possible enharmonic notes ( 'b' meaning 'flat', '#' meaning 'sharp' )
