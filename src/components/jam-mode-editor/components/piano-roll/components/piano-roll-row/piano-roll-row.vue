@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2023 - https://www.igorski.nl
+ * Igor Zinken 2023-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -102,6 +102,7 @@ function deserialiseData( serialized?: string ): SerializedRowEvent | undefined 
 export const NOTE_WIDTH = 48; // @see variables.$piano-roll-column-width
 
 let lastTouchStart = 0;
+let lastTouchHoverElement: HTMLElement; // reference to last piano roll row a touchmove following a drag has visited
 let dataTransfer: DataTransfer;
 
 /**
@@ -318,13 +319,33 @@ export default {
                 clientY: touch.clientY,
                 dataTransfer,
             }));
+            this.resetTouchMoveHovers();
         },
         handleTouchMove( event: TouchEvent ): void {
-            if ( !this.rangeDragging ) {
+            if ( event.touches.length === 0 ) {
                 return;
             }
             const [ touch ] = event.touches;
-            touch && this.calcDragRange( touch.pageX );
+            if ( this.rangeDragging ) {
+                this.calcDragRange( touch.pageX );
+            } else {
+                // fake hover effect on other piano roll columns
+                const element = document.elementFromPoint( touch.pageX, touch.pageY );
+                if ( element && element.classList.contains( "piano-roll-row__column" )) {
+                    this.resetTouchMoveHovers( element );
+                    element.classList.add( "piano-roll-row__column--dragging" );
+                    lastTouchHoverElement = element;
+                }
+            }
+        },
+        resetTouchMoveHovers( currentHoverElement?: HTMLElement ): void {
+            if ( !lastTouchHoverElement ) {
+                return;
+            }
+            if ( currentHoverElement && lastTouchHoverElement === currentHoverElement ) {
+                return;
+            }
+            lastTouchHoverElement.classList.remove( "piano-roll-row__column--dragging" );
         },
     }
 };
