@@ -37,9 +37,9 @@
                     :key="noteData.key"
                     class="keyboard__key"
                     :class="{
-                        'sharp'  : noteData.sharp,
-                        'active' : displayAsActive( noteData ),
-                        'higher' : noteData.octave > octave,
+                        'keyboard__key--sharp'  : noteData.sharp,
+                        'keyboard__key--active' : displayAsActive( noteData ),
+                        'keyboard__key--higher' : noteData.octave > octave,
                     }"
                     @pointerdown="keyDown( noteData, $event )"
                     @pointerup="keyUp( noteData, $event )"
@@ -375,7 +375,7 @@ $largeWidth: 700px;
             &__key {
                 height: 100%;
 
-                &.sharp {
+                &--sharp {
                     height: 60%;
                 }
             }
@@ -420,7 +420,7 @@ $largeWidth: 700px;
         vertical-align: top;
         margin-right: variables.$spacing-small;
 
-        &.sharp {
+        &--sharp {
             position: absolute;
             z-index: 1;
             margin: 0 0 0 -5%;
@@ -441,7 +441,7 @@ $largeWidth: 700px;
             background-color: #FFF;
         }
 
-        &.active {
+        &--active {
             background-color: colors.$swatch-1;
             color: #000;
         }
@@ -462,12 +462,12 @@ $largeWidth: 700px;
             width: 11.111%; // just a single octave
 
             max-width: 42px;
-            &.sharp {
+            &--sharp {
                 width: 11.111%;
                 margin-left: -7%;
             }
-            &-higher,
-            &-name {
+            &--higher,
+            &--name {
                 display: none;
             }
         }
