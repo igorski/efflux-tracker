@@ -268,7 +268,7 @@ export default {
         },
         killAllNotes(): void {
             this.playingNotes.forEach( playingNote => {
-                InstrumentUtil.onKeyUp( playingNote.id, playingNote, this.$store );
+                InstrumentUtil.onKeyUp( playingNote, this.$store );
             });
             this.playingNotes.splice( 0 );
             this.hasKeysDown = false;
