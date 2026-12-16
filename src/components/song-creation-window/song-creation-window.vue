@@ -107,11 +107,14 @@ export default {
 @use "@/styles/typography";
 
 .song-creation-window {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    background-image: linear-gradient(to bottom, colors.$editor-background 35%, colors.$form-background 90%);
-  
+
+    & {
+        background-image: linear-gradient(to bottom, colors.$editor-background 35%, colors.$form-background 90%);
+    }
+    
     .header {
         display: flex;
         flex-direction: column;
@@ -168,7 +171,7 @@ export default {
         }
 
         &__descr {
-            line-height: 1.75;
+            @include typography.bodyText();
             background-color: colors.$form-background;
             padding: variables.$spacing-medium;
             border-radius: variables.$spacing-medium

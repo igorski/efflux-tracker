@@ -18,12 +18,14 @@ $buttonSize: #{variables.$spacing-large - variables.$spacing-xsmall};
 
 @mixin sequencerButtons() {
     @include mixins.ghostButton();
-    line-height: 1;
-    margin: 0;
-    padding: 0;
-
-    &:hover {
+    @include mixins.actualHover() {
         color: #FFF;
+    }
+
+    & {
+        line-height: 1;
+        margin: 0;
+        padding: 0;
     }
 
     &.record-button {
@@ -34,8 +36,11 @@ $buttonSize: #{variables.$spacing-large - variables.$spacing-xsmall};
             background-color: #d00e57;
             border-radius: 50%;
 
-            &.active,
-            &:hover {
+            &.active {
+                background-color: #FFF;
+            }
+
+            @include mixins.actualHover() {
                 background-color: #FFF;
             }
 
@@ -48,5 +53,7 @@ $buttonSize: #{variables.$spacing-large - variables.$spacing-xsmall};
 
 .transport-icon-button {
     @include mixins.iconButton();
-    @include transportIconButton();
+    & {
+        @include transportIconButton();
+    }
 }

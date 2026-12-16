@@ -314,13 +314,15 @@ export default {
 .instrument-editor {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    position: absolute;
-    top: 0;
-    margin-top: 0;
-    padding: 0;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
+
+    & {
+        position: absolute;
+        margin-top: 0;
+        padding: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
 
     .divider {
         margin-top: variables.$spacing-small;
@@ -394,6 +396,7 @@ export default {
 
         .header {
             display: flex;
+            align-items: center;
 
             .help-button,
             .close-button,
@@ -433,6 +436,8 @@ export default {
 
 .instrument-presets {
     @include mixins.boxSize();
+    display: flex;
+    align-items: center;
 
     @include mixins.mobile() {
         border-top: 1px dashed #666;

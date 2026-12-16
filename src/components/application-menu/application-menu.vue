@@ -450,13 +450,12 @@ export default {
     left: 0;
     width: variables.$toggle-width;
     height: variables.$menu-height;
+    border-right: 1px solid colors.$background;
 
     span {
+        @include mixins.centeredOverlay();
         position: absolute;
-        top: 50%;
-        left: 50%;
-        margin-top: -( variables.$spacing-medium );
-        margin-left: -( variables.$spacing-medium );
+        line-height: 1;
     }
 }
 

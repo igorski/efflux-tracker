@@ -1,5 +1,6 @@
 /* main application layout (scoped styling in root component) */
 
+@use "_colors";
 @use "_mixins";
 @use "_scrollbars";
 @use "_variables";
@@ -19,7 +20,7 @@
     position: fixed;
     top: 0;
     z-index: variables.$z-header;
-    border-bottom: 3px solid #53565d;
+    border-bottom: 3px solid colors.$background;
     @include mixins.boxSize();
 }
 
@@ -30,10 +31,13 @@
 
 .application-properties {
     @include mixins.editorComponent();
-    padding: variables.$spacing-small 0;
-    margin: 88px auto 0; /* offset top margin by menu height */
-    border-radius: 0;
-    border: none;
+    
+    & {
+        padding: variables.$spacing-small 0;
+        margin: 88px auto 0; /* offset top margin by menu height */
+        border-radius: 0;
+        border: none;
+    }
 }
 
 .application-editor {

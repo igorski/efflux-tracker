@@ -130,16 +130,19 @@ export default {
 @use "@/styles/typography";
 
 .dialog-window {
-    @include mixins.editorComponent();
-    @include mixins.overlay();
-    @include mixins.centeredOverlay();
     @include mixins.noSelect();
     @include mixins.boxSize();
-    width: auto;
-    height: auto;
-    padding: variables.$spacing-small variables.$spacing-large;
-    border-radius: variables.$spacing-small;
-    box-shadow: 0 0 25px rgba(0,0,0,.5);
+    @include mixins.editorComponent();
+    @include mixins.overlay();
+    
+    & {
+        @include mixins.centeredOverlay();
+        width: auto;
+        height: auto;
+        padding: variables.$spacing-small variables.$spacing-large;
+        border-radius: variables.$spacing-small;
+        box-shadow: 0 0 25px rgba(0,0,0,.5);
+    }
 
     &__message {
         @include typography.bodyText();
@@ -155,7 +158,9 @@ export default {
 
     button {
         @include mixins.button();
-        padding: variables.$spacing-medium variables.$spacing-large;
+        & {
+            padding: variables.$spacing-medium variables.$spacing-large;
+        }
     }
 
     @include mixins.large() {

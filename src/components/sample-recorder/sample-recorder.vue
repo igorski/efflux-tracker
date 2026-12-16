@@ -294,14 +294,17 @@ export default {
 @use "@/styles/forms";
 
 .sample-recorder {
-    @include mixins.editorComponent();
-    @include mixins.overlay();
-    @include mixins.noSelect();
-    @include mixins.boxSize();
-    padding-bottom: variables.$spacing-large;
-
     $width: 300px;
     $height: 325px;
+
+    @include mixins.noSelect();
+    @include mixins.boxSize();
+    @include mixins.editorComponent();
+    @include mixins.overlay();
+    
+    & {
+        padding-bottom: variables.$spacing-large;
+    }
 
     @include mixins.componentIdeal( $width, $height ) {
         @include mixins.centeredOverlay();

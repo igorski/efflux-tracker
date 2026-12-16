@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2021-2023 - https://www.igorski.nl
+ * Igor Zinken 2021-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -29,18 +29,27 @@
             :clearable="false"
             :append-to-body="autoPosition"
             :calculate-position="withPopper"
+            :class="{ 'select--narrow': narrow }"
             v-model="internalValue"
             class="select"
-            :class="{ 'select--narrow': narrow }"
-            ref="select"
-        />
+        >
+            <template #option="{ value }">
+                <slot name="option" :value="value"/>
+            </template>
+        </vue-select>
     </div>
 </template>
 
 <script lang="ts">
+import { createPopper } from "@popperjs/core";
+import { type PropType } from "vue";
 import VueSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { createPopper } from '@popperjs/core'
+
+type Option = {
+    label: string;
+    value: string | number;
+};
 
 export default {
     emits: [ "update:modelValue" ],
@@ -50,7 +59,7 @@ export default {
             default: null,
         },
         options: {
-            type: Array,
+            type: Array as PropType<Option[]>,
             default: () => ([]),
         },
         searchable: {
@@ -75,37 +84,20 @@ export default {
     },
     computed: {
         internalValue: {
-            get(): string | number {
+            get(): Option | undefined {
                 return this.options.find(({ value }) => value === this.modelValue );
             },
             set({ value }: { value: string | number }): void {
                 this.$emit( "update:modelValue", value );
-                this.assertSync();
             }
         },
     },
     methods: {
-        /**
-         * Extreme hackaroni. Sometimes upon selection the select box will not
-         * show the currently selected value (the value has been updated in
-         * the v-model just fine). Here we do a quick open/close (invisible to
-         * the eye) to ensure all looks OK.
-         */
-        async assertSync(): Promise<void> {
-            await this.$nextTick();
-            const select = this.$refs.select;
-            if ( typeof select?.closeSearchOptions === "function" ) {
-                select.open = true;
-                window.requestAnimationFrame(() => {
-                    select.closeSearchOptions();
-                });
-            }
-        },
         withPopper( dropdownList, component, { width }): () => void {
             dropdownList.style.width = width;
 
             const popper = createPopper( component.$refs.toggle, dropdownList, {
-                placement: "top",
+                placement: "bottom",
                 modifiers: [{
                     name: "offset",
                     options: {
@@ -138,12 +130,19 @@ export default {
 .select-box-wrapper {
     display: inline-block;
     @include typography.toolFont();
+    min-width: 95px; // ensures default selection remains visible on list open
+}
+
+.v-select {
+    height: #{variables.$spacing-large + variables.$spacing-xxsmall};
 }
 
 .vs__dropdown-toggle {
     border-radius: variables.$spacing-small;
     background-color: colors.$swatch-1;
+    height: 100%;
 }
+
 .vs--disabled {
     .vs__dropdown-toggle {
         background-color: #222;
@@ -156,21 +155,23 @@ export default {
 .vs__open-indicator {
     fill: #222;
 }
+
 .vs--unsearchable .vs__search {
     // fixes weird vertical jump after selectbox open
     // by keeping it in the DOM, focus/blur/esc still work
     position: absolute;
-    top: -9999px;
 }
+
 .vs__selected {
-    margin: #{variables.$spacing-xsmall + 1} variables.$spacing-xsmall 0;
+    display: block;
+    margin: 0 variables.$spacing-xsmall 0;
     font-size: 95%;
     @include mixins.truncate();
 }
 
 .vs__selected-options {
-    height: 24px;
     @include mixins.truncate();
+    align-items: end;
 }
 
 .vs__dropdown-menu {

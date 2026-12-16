@@ -253,7 +253,6 @@ export default {
 }
 
 .pattern-step-select {
-    width: 85px;
     margin: 0 variables.$spacing-xxsmall 0 variables.$spacing-small;
 }
 

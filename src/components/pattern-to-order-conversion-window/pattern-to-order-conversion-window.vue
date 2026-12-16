@@ -102,7 +102,10 @@ $height: 270px;
 .pattern-to-order-conversion-window {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
+
+    & {
+        padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
+    }
 
     .divider {
         width: calc(100% + #{variables.$spacing-large * 2});

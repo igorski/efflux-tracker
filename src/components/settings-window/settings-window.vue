@@ -294,7 +294,10 @@ $height: 575px;
 .settings {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    padding: variables.$spacing-small variables.$spacing-large;
+
+    & {
+        padding: variables.$spacing-small variables.$spacing-large;
+    }
 
     .divider {
         width: calc(100% + #{variables.$spacing-large * 2});
@@ -327,11 +330,20 @@ $height: 575px;
                 margin-top: 0;
             }
         }
+
+        .wrapper.select {
+            display: flex;
+            align-items: center;
+        }
     }
 
     @include mixins.componentFallback( $width, $height ) {
         @include mixins.verticalScrollOnMobile();
     }
+}
+
+.wrapper.toggle {
+    margin: variables.$spacing-small 0;
 }
 
 #midiSetup {
@@ -340,24 +352,23 @@ $height: 575px;
             display: block;
         }
         select {
+            @include mixins.truncate();
             width: 100%;
-            overflow:hidden;
-            white-space:nowrap;
-            text-overflow:ellipsis;
+            
+            option {
+                width: inherit;
+                text-overflow: ellipsis;
+                overflow: hidden;
+            }
         }
-        select option {
-            width: inherit;
-            text-overflow:ellipsis;
-            overflow:hidden;
+        &.select {
+            flex-direction: column;
+            align-items: unset;
         }
     }
 }
 
 .param-select {
     width: 200px;
-}
-
-.wrapper.toggle {
-    margin: variables.$spacing-small 0;
 }
 </style>

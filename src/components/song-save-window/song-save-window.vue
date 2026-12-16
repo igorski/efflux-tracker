@@ -75,11 +75,13 @@
                 </template>
             </div>
             <div v-if="canConvert" class="project-type">
-                <label>{{ t( "projectType" ) }}</label>
-                <select-box
-                    v-model="songType"
-                    :options="songTypes"
-                />
+                <div class="project-type__inputs">
+                    <label>{{ t( "projectType" ) }}</label>
+                    <select-box
+                        v-model="songType"
+                        :options="songTypes"
+                    />
+                </div>
                 <p class="expl">{{ t( "projectTypeExpl" ) }}</p>
             </div>
             <button
@@ -213,10 +215,10 @@ export default {
 $width: 450px;
 
 .song-save-window {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-
+    
     .header h2 {
         margin-left: variables.$spacing-medium;
     }
@@ -264,6 +266,11 @@ $width: 450px;
     label {
         @include typography.toolFont();
         margin-right: variables.$spacing-medium;
+    }
+
+    &__inputs {
+        display: flex;
+        align-items: center;
     }
 }
 </style>

@@ -437,12 +437,12 @@ $largeWidth: 700px;
             @include typography.toolFont();
         }
 
-        &:hover {
+        @include mixins.actualHover() {
             background-color: #FFF;
         }
 
         &--active {
-            background-color: colors.$swatch-1;
+            background-color: colors.$swatch-1 !important;
             color: #000;
         }
 
@@ -479,11 +479,12 @@ $largeWidth: 700px;
     @include typography.toolFont();
     text-transform: uppercase;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: balance;
 
     li {
+        width: 38px;
         border: 2px solid #666;
-        padding: variables.$spacing-small variables.$spacing-medium variables.$spacing-small variables.$spacing-xsmall;
+        // padding: variables.$spacing-small 0;//variables.$spacing-medium variables.$spacing-small variables.$spacing-xsmall;
         margin: variables.$spacing-xsmall variables.$spacing-small 0 0;
         text-indent: variables.$spacing-small;
         cursor: pointer;

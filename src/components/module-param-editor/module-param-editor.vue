@@ -454,12 +454,15 @@ $width: 450px;
 $height: 570px;
 
 .module-param-editor {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    padding: variables.$spacing-small variables.$spacing-large 0;
-    border-radius: variables.$spacing-small;
-    box-shadow: 0 0 25px rgba(0,0,0,.5);
+
+    & {
+        padding: variables.$spacing-small variables.$spacing-large 0;
+        border-radius: variables.$spacing-small;
+        box-shadow: 0 0 25px rgba(0,0,0,.5);
+    }
 
     .wrapper.range {
         label {

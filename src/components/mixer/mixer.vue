@@ -96,7 +96,10 @@ $ideal-mixer-height: 460px;
 .mixer {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    padding-bottom: variables.$spacing-medium;
+
+    & {
+        padding-bottom: variables.$spacing-medium;
+    }
 
     .divider {
         margin-bottom: 0;

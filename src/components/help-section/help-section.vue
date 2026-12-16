@@ -98,8 +98,8 @@
                 </p>
                 <p>
                     For one, you can play notes instantly by using the following keyboard keys:<br /><br />
-                    <strong>&nbsp;S D   G H J   L ;<br />
-                    Z X C V B N M , . /</strong><br /><br />
+                    <span class="equally-spaced"><strong>&nbsp;S D&nbsp;&nbsp;&nbsp;G H J&nbsp;&nbsp;&nbsp;L ;<br />
+                    Z X C V B N M , . /</strong></span><br /><br />
                     ...which mimic the layout of a 1.5 octave piano keyboard. You can adjust the root octave by using the <strong>[</strong> and <strong>]</strong> keys.
                     By either clicking the record button in the transport controls or by using <strong>ctrl + R</strong> to toggle the recording mode, you can add the notes directly into the currently selected pattern.
                 </p>
@@ -142,8 +142,8 @@
                 </p>
                 <p>
                     For one, you can play notes instantly by using the following keyboard keys:<br /><br />
-                    <strong>&nbsp;2 3   5 6 7   9 0<br />
-                    Q W E R T Y U I O P</strong><br /><br />
+                    <span class="equally-spaced"><strong>&nbsp;2 3&nbsp;&nbsp;&nbsp;5 6 7&nbsp;&nbsp;&nbsp;9 0<br />
+                    Q W E R T Y U I O P</strong></span><br /><br />
                     ...which mimic the layout of a 1.5 octave piano keyboard. You can adjust the root octave by using the <strong>-</strong> and <strong>+</strong> keys.
                 </p>
                 <p>
@@ -173,13 +173,16 @@ export default {
 
 .help-section {
     @include mixins.editorComponent();
-    border-right: none;
-    border-bottom: none;
-    border-radius: 0;
-    vertical-align: top;
-    overflow-x: hidden;
-    overflow-y: auto;
-    height: 100%;
+
+    & {
+        border-right: none;
+        border-bottom: none;
+        border-radius: 0;
+        vertical-align: top;
+        overflow-x: hidden;
+        overflow-y: auto;
+        height: 100%;
+    }
 
     @media screen and (max-width: variables.$app-width ) {
         display: none;
@@ -202,6 +205,10 @@ export default {
     strong {
         color: #FFF;
         font-style: italic;
+    }
+
+    .equally-spaced {
+        @include typography.monospaceFont();
     }
 }
 </style>

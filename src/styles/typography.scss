@@ -36,3 +36,8 @@
        -moz-box-sizing: border-box; /* Firefox, other Gecko */
             box-sizing: border-box;
 }
+
+@mixin monospaceFont() {
+    font-family: ui-monospace, monospace, Courier;
+    font-size: 13px;
+}

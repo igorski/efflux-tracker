@@ -170,12 +170,15 @@ $height: 500px;
 $headerFooterHeight: 104px;
 
 .midi-preset-manager {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 0;
+
+    & {
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0;
+    }
 
     .header,
     .footer {
@@ -201,7 +204,7 @@ $headerFooterHeight: 104px;
         @include mixins.centeredOverlay();
         width: $width;
         height: fit-content;
-        padding-bottom: variables.$spacing-medium;
+        padding-bottom: variables.$spacing-small;
 
         .midi-preset-list {
             height: calc(#{$height - $headerFooterHeight});
@@ -254,7 +257,7 @@ $headerFooterHeight: 104px;
             padding: variables.$spacing-xsmall;
             @include mixins.ghostButton();
 
-            &:hover {
+            @include mixins.actualHover() {
                 filter: brightness(0) invert(1) !important;
             }
         }
@@ -273,7 +276,7 @@ $headerFooterHeight: 104px;
             /*color: #FFF;*/
         }
 
-        &:hover {
+        @include mixins.actualHover() {
             background-color: colors.$swatch-5;
             color: #000;
 

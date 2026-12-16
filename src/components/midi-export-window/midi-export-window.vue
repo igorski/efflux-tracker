@@ -157,12 +157,15 @@ $width: 450px;
 $height: 290px;
 
 .midi-export-window {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
-    border-radius: variables.$spacing-small;
-    box-shadow: 0 0 25px rgba(0,0,0,.5);
+
+    & {
+        padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
+        border-radius: variables.$spacing-small;
+        box-shadow: 0 0 25px rgba(0,0,0,.5);
+    }
 
     .divider {
         width: calc(100% + #{variables.$spacing-large * 2});

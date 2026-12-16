@@ -778,11 +778,12 @@ export default {
 .sample-editor {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    height: auto;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
 
+    & {
+        @include mixins.centeredOverlay();
+        height: auto;
+    }
+    
     @include mixins.minWidth( variables.$sample-waveform-width ) {
         width: variables.$sample-waveform-width;
     }
@@ -878,12 +879,15 @@ export default {
 
     .transport-icon-button {
         @include transporter.sequencerButtons();
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        width: variables.$spacing-large;
-        border: 1px solid colors.$border;
-        margin-right: variables.$spacing-small;
+        
+        & {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: variables.$spacing-large;
+            border: 1px solid colors.$border;
+            margin-right: variables.$spacing-small;
+        }
     }
 }
 
@@ -918,7 +922,8 @@ export default {
 
 .playback-type-control {
     @include typography.toolFont();
-    display: inline;
+    display: inline-flex;
+    align-items: center;
 
     label {
         margin: 0 variables.$spacing-medium 0 variables.$spacing-small;

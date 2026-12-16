@@ -222,8 +222,11 @@ export default {
 
     &__edit-button {
         @include mixins.button();
-        padding: variables.$spacing-xsmall variables.$spacing-small;
-        margin: variables.$spacing-small;
+        
+        & {
+            padding: variables.$spacing-xsmall variables.$spacing-small;
+            margin: variables.$spacing-small;
+        }
     }
 
     .pattern-order-entry__context-menu-button {

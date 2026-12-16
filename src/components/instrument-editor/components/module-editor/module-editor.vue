@@ -89,16 +89,20 @@
                         :param-id="MIDI_ASSIGNABLE.FILTER_Q"
                         :label="t('q')"
                     />
-                    <select-box
-                        v-model="filterLFO"
-                        :options="filterOptions"
-                        class="select first"
-                    />
-                    <select-box
-                        v-model="filterType"
-                        :options="filterTypeOptions"
-                        class="select"
-                    />
+                    <div class="select-group">
+                        <select-box
+                            v-model="filterLFO"
+                            :options="filterOptions"
+                            class="select first"
+                            auto-position
+                        />
+                        <select-box
+                            v-model="filterType"
+                            :options="filterTypeOptions"
+                            class="select"
+                            auto-position
+                        />
+                    </div>
                     <assignable-range-control
                         v-model.number="filterSpeed"
                         :param-id="MIDI_ASSIGNABLE.FILTER_LFO_SPEED"
@@ -532,6 +536,10 @@ export default {
 @use "@/styles/forms";
 
 $large-height: 800px;
+
+.select-group {
+    display: flex; // prevents jump on select box open
+}
 
 .select {
     width: 90px;

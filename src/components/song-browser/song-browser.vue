@@ -216,12 +216,15 @@ $headerFooterHeight: 184px;
 $headerFooterHeightNoExpl: 102px;
 
 .song-browser {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 0;
+
+    & {
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0;
+    }
 
     .header,
     .footer {
@@ -236,7 +239,6 @@ $headerFooterHeightNoExpl: 102px;
 
     .import-button {
         @include mixins.button();
-        display: inline-block;
     }
 
     .file-loader {

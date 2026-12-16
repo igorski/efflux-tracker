@@ -224,8 +224,11 @@ $height: 316px;
 .optimization-window {
     @include mixins.editorComponent();
     @include mixins.overlay();
-    padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
-
+    
+    & {
+        padding: variables.$spacing-small variables.$spacing-large variables.$spacing-medium;
+    }
+    
     &__explanation {
         @include typography.bodyText();
     }

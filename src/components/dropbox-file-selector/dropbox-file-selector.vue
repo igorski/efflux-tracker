@@ -419,11 +419,14 @@ $breadcrumbsHeight: 47px;
 $actionsHeight: 50px;
 
 .dropbox-file-modal {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    overflow: hidden;
-    padding: 0;
+
+    & {
+        overflow: hidden;
+        padding: 0;
+    }
 
     .header {
         padding: variables.$spacing-small variables.$spacing-large 0;

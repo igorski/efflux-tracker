@@ -58,10 +58,12 @@
                         </span>
                         <button
                             type="button"
-                            class="order-list__entry-action-button icon-play"
+                            class="order-list__entry-action-button transport-icon-button play-button"
                             :title="t('play')"
                             @click.stop="handlePlayClick( element )"
-                        ></button>
+                        >
+                            <img src="@/assets/icons/icon-play.svg" />
+                        </button>
                         <button
                             type="button"
                             class="order-list__entry-action-button"
@@ -220,11 +222,14 @@ $height: 500px;
 $headerFooterHeight: 134px;
 
 .pattern-order-window {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    overflow: hidden;
-    padding: 0;
+
+    & {
+        overflow: hidden;
+        padding: 0;
+    }
 
     .header,
     .footer {
@@ -315,15 +320,20 @@ $headerFooterHeight: 134px;
         }
 
         &-action-button {
-            width: #{variables.$spacing-large + variables.$spacing-xsmall};
             @include mixins.ghostButton();
 
-            &:hover {
-                filter: brightness(0) invert(1) !important;
+            & {
+                width: #{variables.$spacing-large + variables.$spacing-xsmall};
+                line-height: 1;
+                font-size: revert;
             }
 
-            &.icon-play {
-                margin-right: variables.$spacing-small;
+            img {
+                vertical-align: middle;
+            }
+
+            @include mixins.actualHover() {
+                filter: brightness(0) invert(1) !important;
             }
         }
 
@@ -332,7 +342,7 @@ $headerFooterHeight: 134px;
             /*color: #FFF;*/
         }
 
-        &:hover {
+        @include mixins.actualHover() {
             background-color: colors.$swatch-3;
             color: #000;
 

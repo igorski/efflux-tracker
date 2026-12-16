@@ -544,16 +544,19 @@ $ideal-width-piano-roll: 840px;
         }
 
         &-touch-mode-toggle {
-            @include mixins.button();
-            @include typography.toolFont();
             @include mixins.noSelect();
-            background-color: colors.$swatch-4;
-            border-radius: 50%;
-            width: 54px;
-            height: 54px;
-            position: fixed;
-            right: variables.$spacing-large;
-            bottom: variables.$spacing-large * 2;
+            @include mixins.button();
+
+            & {
+                @include typography.toolFont();
+                background-color: colors.$swatch-4;
+                border-radius: 50%;
+                width: 54px;
+                height: 54px;
+                position: fixed;
+                right: variables.$spacing-large;
+                bottom: variables.$spacing-large * 2;
+            }
 
             &:focus {
                 background-color: colors.$swatch-4;

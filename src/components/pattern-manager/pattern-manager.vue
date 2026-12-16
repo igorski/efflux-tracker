@@ -226,12 +226,15 @@ $height: 500px;
 $headerFooterHeight: 104px;
 
 .pattern-manager {
+    @include mixins.noSelect();
     @include mixins.editorComponent();
     @include mixins.overlay();
-    @include mixins.noSelect();
-    overflow-x: hidden;
-    overflow-y: auto;
-    padding: 0;
+
+    & {
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 0;
+    }
 
     .header,
     .footer {
