@@ -63,6 +63,11 @@
                 >></button>
                 <button
                     type="button"
+                    :disabled="isEmptyPattern"
+                    @click="handlePatternClear()"
+                >{{ t( "clear" ) }}</button>
+                <button
+                    type="button"
                     @click="handlePatternCopy()"
                 >{{ t( "copy" ) }}</button>
                 <button
@@ -148,6 +153,7 @@ import { invalidateCache, getJamEventLength } from "@/model/actions/event-action
 import moveEvent from "@/model/actions/event-move";
 import resizeEvent from "@/model/actions/event-resize";
 import clearChannelAutomation from "@/model/actions/channel-param-clear";
+import clearPattern from "@/model/actions/pattern-clear";
 import EventFactory from "@/model/factories/event-factory";
 import { type EffluxAudioEvent, ACTION_NOTE_ON, ACTION_NOTE_OFF } from "@/model/types/audio-event";
 import { type EffluxChannel } from "@/model/types/channel";
@@ -227,6 +233,9 @@ export default {
         },
         patternEvents(): EffluxChannel {
             return this.pattern.channels[ this.selectedInstrument ];
+        },
+        isEmptyPattern(): boolean {
+            return this.patternEvents.every( entry => entry === 0 );
         },
         rowEvents(): Record<string, PianoRollEvent[]> {
             const output: Record<string, PianoRollEvent[]> = {};
@@ -351,6 +360,9 @@ export default {
                 },
                 redo: act
             });
+        },
+        handlePatternClear(): void {
+            this.saveState( clearPattern( this.$store, this.selectedInstrument, this.activePatternIndex ));
         },
         handleNoteAdd( row: PianoRollRowDef, { step, length } : { step: number, length: number }): void {
             this.addEventAtPosition({

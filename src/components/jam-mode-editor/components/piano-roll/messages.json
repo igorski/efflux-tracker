@@ -3,6 +3,7 @@
         "close": "Close",
         "copy": "Copy",
         "paste": "Paste",
+        "clear": "Clear",
         "previousPattern": "Previous pattern",
         "nextPattern": "Next pattern",
         "pattern": "Pattern",

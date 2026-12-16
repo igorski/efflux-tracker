@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2016-2023 - https://www.igorski.nl
+ * Igor Zinken 2016-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -20,28 +20,43 @@
  * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
-import type { Store } from "vuex";
-import type { IUndoRedoState } from "@/model/factories/history-state-factory";
+import { type Store } from "vuex";
+import { type IUndoRedoState } from "@/model/factories/history-state-factory";
 import PatternFactory from "@/model/factories/pattern-factory";
+import { type EffluxPattern } from "@/model/types/pattern";
 import type { EffluxState } from "@/store";
 import { clonePattern } from "@/utils/pattern-util";
 
-export default function( store: Store<EffluxState> ): IUndoRedoState {
-    const song          = store.state.song.activeSong,
-          patternIndex  = store.getters.activePatternIndex,
-          amountOfSteps = store.getters.amountOfSteps;
+/**
+ * Clears the contents of the currently active pattern
+ * When an optional channelIndex is provided, only that channels contents are cleared.
+ */
+export default function( store: Store<EffluxState>, channelIndex?: number, activePatternIndex?: number ): IUndoRedoState {
+    const song          = store.state.song.activeSong;
+    const patternIndex  = activePatternIndex ?? store.getters.activePatternIndex;
+    const amountOfSteps = store.getters.amountOfSteps;
 
     const { commit } = store;
-    const pattern = clonePattern( song, patternIndex );
+    const existingPattern = clonePattern( song, patternIndex );
 
+    let newPattern: EffluxPattern; 
+    if ( typeof channelIndex === "number" ) {
+        newPattern = clonePattern( song, patternIndex );
+        newPattern.channels[ channelIndex ] = new Array( existingPattern.steps ).fill( 0 );
+    } else {
+        newPattern = PatternFactory.create( amountOfSteps );
+    }
+    
     function act(): void {
-        commit( "replacePattern", { patternIndex, pattern: PatternFactory.create( amountOfSteps ) });
+        commit( "replacePattern", { patternIndex, pattern: newPattern });
+        commit( "invalidateChannelCache", { song });
     }
     act(); // perform action
 
     return {
         undo(): void {
-            commit( "replacePattern", { patternIndex, pattern });
+            commit( "replacePattern", { patternIndex, pattern: existingPattern });
+            commit( "invalidateChannelCache", { song });
         },
         redo: act
     };
