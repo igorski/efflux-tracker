@@ -483,9 +483,8 @@ $largeWidth: 700px;
 
     li {
         width: 38px;
-        border: 2px solid #666;
-        // padding: variables.$spacing-small 0;//variables.$spacing-medium variables.$spacing-small variables.$spacing-xsmall;
-        margin: variables.$spacing-xsmall variables.$spacing-small 0 0;
+        border: 1px solid colors.$border;
+        margin: 0 variables.$spacing-xsmall variables.$spacing-xxsmall 0;
         text-indent: variables.$spacing-small;
         cursor: pointer;
 

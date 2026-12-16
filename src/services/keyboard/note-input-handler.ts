@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2017-2021 - https://www.igorski.nl
+ * Igor Zinken 2017-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -30,7 +30,7 @@ type ExternalHandler = ( type: string, event: EffluxAudioEvent ) => void;
 
 let store: Store<EffluxState>;
 let state: EffluxState;
-let extHandler: ExternalHandler;
+let extHandler: ExternalHandler | undefined;
 
 // High notes:  2 3   5 6 7   9 0
 //             Q W E R T Y U I O P
@@ -43,6 +43,15 @@ const LOWER_KEYS = [ 90, 83, 88, 68, 67, 86, 71, 66, 72, 78, 74, 77, 188, 76, 19
 
 const KEY_NOTE_LIST = [ "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B", "C", "C#", "D", "D#", "E" ];
 
+/**
+ * Keep track of the handled keys that are currently held and which
+ * notes they have triggered. This allows us to accurately perform noteOff
+ * events for them: in case the keys were held while the octave of the keyboard
+ * has changed, a release would then map the keyCodes to notes (of a different
+ * octave) that weren't playing, leaving the existing notes ringing out until retriggered.
+ */
+const heldKeys: Map<number, PartialPitch> = new Map();
+
 export default {
     init( storeReference: Store<EffluxState> ): void {
         store = storeReference;
@@ -52,7 +61,7 @@ export default {
         extHandler = handlerFn;
     },
     unregisterHandler(): void {
-        extHandler = null;
+        extHandler = undefined;
     },
     createNoteOnEvent( keyCode: number ): void {
         const note = getNoteForKey( keyCode );
@@ -63,14 +72,20 @@ export default {
                 store,
                 state.sequencer.recording,
             );
-            audioEvent && extHandler?.( "on", audioEvent );
+            if ( audioEvent ) {
+                heldKeys.set( keyCode, note );
+                extHandler?.( "on", audioEvent );
+            }
         }
     },
     createNoteOffEvent( keyCode: number ): void {
         const note = getNoteForKey( keyCode );
         if ( note !== null ) {
             const audioEvent = InstrumentUtil.onKeyUp( note, store );
-            audioEvent && extHandler?.( "off", audioEvent );
+            if ( audioEvent ) {
+                extHandler?.( "off", audioEvent );
+            }
+            heldKeys.delete( keyCode );
         }
     },
     keyForNote( note: string, higher = true ): string {
@@ -86,6 +101,9 @@ export default {
  */
 function getNoteForKey( keyCode: number ): PartialPitch | null
 {
+    if ( heldKeys.has( keyCode )) {
+        return heldKeys.get( keyCode );
+    }
     const higherIndex = HIGHER_KEYS.indexOf( keyCode );
     const lowerIndex  = LOWER_KEYS.indexOf( keyCode );
 

@@ -212,7 +212,8 @@ export default {
 
     &__pattern-name {
         @include typography.toolFont();
-        margin-right: variables.$spacing-small;
+        display: inline-flex;
+        width: variables.$spacing-large - variables.$spacing-small;
         color: #fff;
     }
 
