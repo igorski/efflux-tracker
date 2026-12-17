@@ -1,12 +1,14 @@
 @use "_colors";
 @use "_variables";
 
+$scrollbarSize: variables.$spacing-small;
+
 /* override the default scrollbars style to generalize appearance across browsers / OSes */
 
 @mixin styledScrollbars {
     ::-webkit-scrollbar {
-        width: variables.$spacing-small;
-        height: variables.$spacing-small;
+        width: $scrollbarSize;
+        height: $scrollbarSize;
     }
 
     ::-webkit-scrollbar-corner {

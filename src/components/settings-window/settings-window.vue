@@ -50,7 +50,7 @@
                 </div>
             </fieldset>
             <fieldset>
-                <legend>{{ t( "sequencerSettings" ) }}</legend>
+                <legend>{{ t( "trackerSettings" ) }}</legend>
                 <div class="wrapper select">
                     <label class="label">{{ t( "parameterInputFormat" ) }}</label>
                     <select-box
@@ -63,6 +63,16 @@
                     <label class="label">{{ t( "followPlayback" ) }}</label>
                     <toggle-button
                         v-model="trackFollow"
+                        sync
+                    />
+                </div>
+                <div
+                    v-if="canShowAnalysers"
+                    class="wrapper toggle"
+                >
+                    <label class="label">{{ t( "showAnalysers" ) }}</label>
+                    <toggle-button
+                        v-model="showTrackAnalysers"
                         sync
                     />
                 </div>
@@ -114,6 +124,7 @@ import { mapActions, mapState, mapGetters, mapMutations } from "vuex";
 import { zMIDI } from "zmidi";
 import ToggleButton from "@/components/third-party/vue-js-toggle-button/ToggleButton.vue";
 import SelectBox from "@/components/forms/select-box.vue";
+import { isMobile } from "@/definitions/layout";
 import ModalWindows from "@/definitions/modal-windows";
 import MIDIService from "@/services/midi-service";
 import PubSubMessages from "@/services/pubsub/messages";
@@ -141,13 +152,17 @@ export default {
             "displayHelp",
             "displayWelcome",
             "followPlayback",
+            "hasMidiSupport",
             "midiMessageHandler",
             "paramFormat",
-            "hasMidiSupport",
+            "showAnalysers",
             "useOrders",
         ]),
         canUseOrders(): boolean {
             return this.activeSong.patterns.length === this.activeSong.order.length;
+        },
+        canShowAnalysers(): boolean {
+            return !isMobile();
         },
         displayHelpPanel: {
             get(): boolean {
@@ -172,6 +187,14 @@ export default {
             set( value: boolean ): void {
                 this.saveSetting({ name: PROPERTIES.FOLLOW_PLAYBACK, value });
             }
+        },
+        showTrackAnalysers: {
+            get(): boolean {
+                return this.showAnalysers;
+            },
+            set( value: boolean ): void {
+                this.saveSetting({ name: PROPERTIES.SHOW_ANALYSERS, value });
+            },
         },
         showHelpOnStartup: {
             get(): boolean {

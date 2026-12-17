@@ -2,11 +2,12 @@
   "en-US": {
     "title": "Settings",
     "generalSettings": "General settings",
-    "sequencerSettings": "Sequencer settings",
+    "EffluxSongType": "Tracker settings",
     "parameterInputFormat": "Parameter input format",
     "hex": "Hexadecimal (00 to FF)",
     "pct": "Percentile (0 to 100)",
     "followPlayback": "Follow playback",
+    "showAnalysers": "Show analysers",
     "usePatternOrders": "Organise patterns using orders",
     "showHelpPanel": "Show help panel",
     "showWelcomeOnStartup": "Show welcome screen on startup",

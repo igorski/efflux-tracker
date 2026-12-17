@@ -21,15 +21,15 @@
  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
  */
 <template>
-    <div>
+    <div class="waveform-display">
         <div
             ref="canvasContainer"
-            class="waveform-container"
+            class="waveform-display__container"
         ><!-- x --></div>
         <button
             v-if="isSampler && editable"
             type="button"
-            class="waveform-container__action-button"
+            class="waveform-display__action-button"
             @click="openSampleEditor()"
         >{{ t( "editSample" ) }}</button>
     </div>
@@ -324,6 +324,9 @@ export default {
         // render the current oscillators waveform into the waveform renderer
         // (is a zCanvas sprite and not part of the Vue component render cycle)
         renderContent(): void {
+            if ( !this.renderWaveformOnSilence ) {
+                return;
+            }
             if ( this.isSampler ) {
                 this.wfRenderer.setSample( this.selectedSample?.buffer );
             } else if ( this.oscillator.waveform !== OscillatorTypes.CUSTOM ) {
@@ -430,10 +433,13 @@ export default {
 @use "@/styles/_variables";
 @use "@/styles/forms";
 
-.waveform-container {
+.waveform-display {
     position: relative;
-    margin: variables.$spacing-xsmall 0 variables.$spacing-medium;
 
+    &__container {
+        display: flex;
+    }
+    
     &__action-button {
         position: absolute;
         right: variables.$spacing-small;

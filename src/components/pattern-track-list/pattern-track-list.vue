@@ -1,7 +1,7 @@
 /**
 * The MIT License (MIT)
 *
-* Igor Zinken 2016-2023 - https://www.igorski.nl
+* Igor Zinken 2016-2026 - https://www.igorski.nl
 *
 * Permission is hereby granted, free of charge, to any person obtaining a copy of
 * this software and associated documentation files (the "Software"), to deal in
@@ -23,9 +23,22 @@
 <template>
     <section class="pattern-track-list">
         <div
+            v-if="useTrackAnalysers"
+            class="waveforms"
+            ref="waveforms"
+        >
+            <pattern-track-analyser
+                v-for="(_channel, channelIndex) in activeSongPattern.channels"
+                :key="`waveform_${channelIndex}`"
+                :channel-index="channelIndex"
+                class="waveforms__display"
+            />
+        </div>
+        <div
             ref="container"
-            class="pattern-track-list-container"
+            class="pattern-track-list__container"
             :class="{ follow: mustFollow }"
+            @scroll="syncScroll( $event )"
         >
             <div class="wrapper"
                  ref="wrapper"
@@ -111,16 +124,20 @@ import type { EffluxAudioEventModuleParams } from "@/model/types/audio-event";
 import type { EffluxChannel } from "@/model/types/channel";
 import type { EffluxPattern } from "@/model/types/pattern";
 import PatternEvent from "./pattern-event.vue";
+import PatternTrackAnalyser from "./pattern-track-analyser.vue";
 import KeyboardService from "@/services/keyboard-service";
 
 const STEP_WIDTH  = 150;
 const STEP_HEIGHT = 32;
 const MAX_PADDING = 8; // min top padding when followPlayback is active on high resolutions
 const DOUBLE_STEP_HEIGHT = STEP_HEIGHT * 2;
-let NEXT_EVENTS = [];
+let NEXT_EVENTS: EffluxChannel[] = [];
 
 export default {
-    components: { PatternEvent },
+    components: {
+        PatternEvent,
+        PatternTrackAnalyser,
+    },
     data: () => ({
         container: null,
         wrapper: null,
@@ -153,7 +170,8 @@ export default {
             "hasSelection",
             "followPlayback",
             "paramFormat",
-            "isPlaying"
+            "isPlaying",
+            "useTrackAnalysers",
         ]),
         activeSongPattern(): EffluxPattern {
             return this.activeSong.patterns[ this.activePatternIndex ];
@@ -270,14 +288,14 @@ export default {
     },
     methods: {
         ...mapMutations([
+            "addEventAtPosition",
+            "clearSelection",
             "setSelectedInstrument",
             "setSelectedSlot",
             "setSelectedStep",
             "setHelpTopic",
-            "clearSelection",
             "setSelectionChannelRange",
             "setSelection",
-            "addEventAtPosition",
             "setShowNoteEntry",
         ]),
         cacheDimensions(): void {
@@ -454,6 +472,12 @@ export default {
             this.pContainerSteps[ step ] = stepElement;
             return stepElement;
         },
+        syncScroll( scrollPos: Event ): void {
+            if ( !this.useTrackAnalysers ) {
+                return;
+            }
+            this.$refs.waveforms.scrollLeft = scrollPos.target.scrollLeft ?? 0;
+        },
     }
 };
 </script>
@@ -469,33 +493,25 @@ $indicesWidth: 30px;
 $fullPatternListWidth: ( 8 * $patternWidth ) + $indicesWidth;
 $stepHeight: 32px;
 
-.pattern-track-list-container {
-    position: relative;
-    overflow: auto;
-    background-color: colors.$form-background;
+.waveforms {
+    display: flex;
+    overflow-x: hidden;
+    overflow-y: scroll; // aligns when track list height exceeds window size
+    height: 100px;
+    padding-left: $indicesWidth;
+    gap: 1px;
+    background-color: colors.$pattern-odd;
 
-    @include mixins.ideal() {
-        overflow-x: hidden; // no need to show scroll
-    }
-
-    /* when the view should be following the sequencer, we disable the odd/even pattern */
-    /* of the list for less eye strain (only the instructions will seem to be scrolling) */
-    &.follow {
-        overflow-y: hidden; // no vertical scrollbar during playback
-
-        .pattern li {
-            background-color: colors.$pattern-even;
-            border-top-color: #000;
-            border-bottom-color: colors.$pattern-odd;
-            // the below effectively cancel out selection outlines during playback
-            border-left: none;
-            border-right: none;
-        }
+    &__display {
+        @include mixins.boxSize();
+        width: calc($patternWidth - 1px);
+        height: 100px;
     }
 }
 
 .pattern-track-list {
     display: inline-flex;
+    flex-direction: column;
     background-color: colors.$editor-background;
 
     .wrapper {
@@ -514,6 +530,32 @@ $stepHeight: 32px;
 
     @include mixins.mobile() {
         padding-left: (variables.$spacing-large + variables.$spacing-medium); /* to make up for fixed position pattern editor */
+    }
+
+    &__container {
+        position: relative;
+        flex: 1;
+        overflow: auto;
+        background-color: colors.$form-background;
+
+        @include mixins.ideal() {
+            overflow-x: hidden; // no need to show scroll
+        }
+
+        /* when the view should be following the sequencer, we disable the odd/even pattern */
+        /* of the list for less eye strain (only the instructions will seem to be scrolling) */
+        &.follow {
+            overflow-y: hidden; // no vertical scrollbar during playback
+
+            .pattern li {
+                background-color: colors.$pattern-even;
+                border-top-color: #000;
+                border-bottom-color: colors.$pattern-odd;
+                // the below effectively cancel out selection outlines during playback
+                border-left: none;
+                border-right: none;
+            }
+        }
     }
 }
 

@@ -1,7 +1,7 @@
 /**
  * The MIT License (MIT)
  *
- * Igor Zinken 2017-2023 - https://www.igorski.nl
+ * Igor Zinken 2017-2026 - https://www.igorski.nl
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy of
  * this software and associated documentation files (the "Software"), to deal in
@@ -22,6 +22,7 @@
  */
 import type { Commit, Dispatch, Module } from "vuex";
 import Config from "@/config";
+import { isMobile } from "@/definitions/layout";
 import { EffluxSongType } from "@/model/types/song";
 import StorageUtil from "@/utils/storage-util";
 
@@ -37,6 +38,7 @@ export const createSettingsState = ( props?: Partial<SettingsState> ): SettingsS
 export enum PROPERTIES {
     INPUT_FORMAT    = "if",
     FOLLOW_PLAYBACK = "fp",
+    SHOW_ANALYSERS  = "sa",
     DISPLAY_HELP    = "dh",
     DISPLAY_WELCOME = "dw",
     USE_ORDERS      = "po",
@@ -62,6 +64,7 @@ const SettingsModule: Module<SettingsState, any> = {
         },
         displayWelcome : ( state: SettingsState ) => state._settings[ PROPERTIES.DISPLAY_WELCOME ] !== false,
         followPlayback : ( state: SettingsState ) => state._settings[ PROPERTIES.FOLLOW_PLAYBACK ] === true,
+        showAnalysers  : ( state: SettingsState ) => state._settings[ PROPERTIES.SHOW_ANALYSERS ] !== false,
         paramFormat    : ( state: SettingsState ) => state._settings[ PROPERTIES.INPUT_FORMAT ] || "hex",
         useOrders : ( state: SettingsState, rootGetters: any ) => {
             const { activeSong } = rootGetters;
@@ -73,6 +76,9 @@ const SettingsModule: Module<SettingsState, any> = {
                 return true;
             }
             return activeSong.patterns.length !== activeSong.order.length;
+        },
+        useTrackAnalysers( state: SettingsState ): boolean {
+            return state._settings[ PROPERTIES.SHOW_ANALYSERS ] !== false && !isMobile();
         },
     },
     mutations: {

@@ -64,6 +64,7 @@ export default {
         ...mapGetters([
             "activeSong",
             "jamMode",
+            "useTrackAnalysers",
         ]),
     },
     created(): void {
@@ -77,7 +78,7 @@ export default {
     },
     unmounted(): void {
         // disconnect the AnalyserNodes
-        if ( !this.jamMode ) {
+        if ( !this.jamMode && !this.useTrackAnalysers ) {
             applyModules( this.activeSong, false );
         }
     },
