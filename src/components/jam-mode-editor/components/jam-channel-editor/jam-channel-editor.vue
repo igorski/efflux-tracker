@@ -349,7 +349,7 @@ $button-height: 26px;
 }
 
 .waveform-display {
-    margin: -#{variables.$spacing-xsmall} 0 -#{variables.$spacing-small};
+    margin: 0 0 variables.$spacing-small;
 }
 
 .piano-roll-display {

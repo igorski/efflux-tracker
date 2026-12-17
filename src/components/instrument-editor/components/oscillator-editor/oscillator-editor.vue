@@ -44,7 +44,7 @@
         </div>
         <!-- waveform display -->
         <waveform-display
-            class="waveform-container"
+            class="waveform-display"
             :enabled="oscillatorEnabled"
             :instrument-index="instrumentIndex"
             :oscillator-index="oscillatorIndex"
@@ -414,6 +414,10 @@ export default {
 .waveform-enable {
     float: right;
     margin-top: variables.$spacing-xsmall;
+}
+
+.waveform-display {
+    margin: variables.$spacing-xsmall 0 variables.$spacing-medium
 }
 
 .oscillator-waveforms {

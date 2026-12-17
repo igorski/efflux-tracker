@@ -10,6 +10,11 @@ const getters: any = settingsModule.getters;
 const mutations: MutationTree<SettingsState> = settingsModule.mutations;
 const actions: ActionTree<SettingsState, any> = settingsModule.actions;
 
+let mockIsMobile = false;
+vi.mock( "@/definitions/layout", () => ({
+    isMobile: vi.fn(() => mockIsMobile ),
+}));
+
 let mockStorageFn = vi.fn();
 const mockStorageGetItem = vi.fn();
 vi.mock( "@/utils/storage-util", () => ({
@@ -74,6 +79,16 @@ describe( "Vuex settings module", () => {
             expect( getters.followPlayback( state )).toBe( true );
         });
 
+        it( "should by default display show analysers", () => {
+            const state = createSettingsState();
+            expect( getters.showAnalysers( state )).toBe( true );
+        });
+
+        it( "should return the saved value for showing the analysers", () => {
+            const state = createSettingsState({ _settings: { [ PROPERTIES.SHOW_ANALYSERS ]: false } });
+            expect( getters.showAnalysers( state )).toBe( false );
+        });
+
         it( "should by default have hexadecimal as the default parameter input format", () => {
             const state = createSettingsState();
             expect( getters.paramFormat( state )).toBe( "hex" );
@@ -122,6 +137,29 @@ describe( "Vuex settings module", () => {
                 };
                 const state = createSettingsState({ _settings: { [ PROPERTIES.USE_ORDERS ]: true } });
                 expect( getters.useOrders( state, rootGetters )).toBe( false );
+            });
+        });
+
+        describe( "When querying whether analysers should actually be displayed", () => {
+            it( "should not display analysers in the mobile view, even when saved setting is true", () => {
+                mockIsMobile = true;
+                const state = createSettingsState({ _settings: { [ PROPERTIES.SHOW_ANALYSERS ]: true } });
+
+                expect( getters.useTrackAnalysers( state )).toBe( false );
+            });
+
+            it( "should not display analysers when the saved setting is off", () => {
+                mockIsMobile = false;
+                const state = createSettingsState({ _settings: { [ PROPERTIES.SHOW_ANALYSERS ]: false } });
+
+                expect( getters.useTrackAnalysers( state )).toBe( false );
+            });
+
+            it( "should display analysers when the saved setting is true and the application is not in mobile view", () => {
+                mockIsMobile = false;
+                const state = createSettingsState({ _settings: { [ PROPERTIES.SHOW_ANALYSERS ]: true } });
+
+                expect( getters.useTrackAnalysers( state )).toBe( true );
             });
         });
     });
